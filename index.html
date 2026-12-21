@@ -1160,6 +1160,14 @@
 
 	/* ===== v24：文字瘦身（信息靠图形，不靠句子） ===== */
 	.char-tag, #goldText, #econTxt, #zoneSub, #coreName, #sysOver .so-s { display: none !important; }
+	/* ===== v50.23：装备面板 ===== */
+	.eq-slot{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:7px;background:rgba(255,255,255,.03)}
+	.eq-slot .eq-ic{font-size:20px;width:28px;text-align:center}
+	.eq-slot .eq-info{flex:1;min-width:0}
+	.eq-slot .eq-n{font-size:12px;color:#ffe9a8;font-weight:800}
+	.eq-slot .eq-d{font-size:10.5px;color:#9f9bc4;margin-top:2px}
+	.eq-slot .eq-btn{font-size:11px;padding:6px 9px;border:none;border-radius:8px;background:linear-gradient(180deg,#ffd66b,#e09a1a);color:#3b2200;font-weight:800;cursor:pointer}
+	.eq-slot .eq-btn:disabled{opacity:.4;cursor:not-allowed}
 	/* ===== v25：自检系统 / 红屏异常弹窗 ===== */
 	.panic-mask{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
 		background:radial-gradient(circle at 50% 42%,rgba(214,18,38,.95) 0%,rgba(140,8,24,.97) 55%,rgba(72,2,12,.99) 100%);padding:24px}
@@ -1255,14 +1263,19 @@
 	#frenzyLine.full{height:5px;background:linear-gradient(90deg,#ffd24a,#fff3b0,#ff8a3d);animation:frenzyPulse .5s ease-in-out infinite alternate}
 	#frenzyLine.off{opacity:0}
 	@keyframes frenzyPulse{from{box-shadow:0 0 10px rgba(255,200,80,.7)}to{box-shadow:0 0 22px rgba(255,230,140,1)}}
-	/* v29：新手引导（首局三步，之后不再出现） */
-	#guideTip{position:absolute;left:50%;transform:translate(-50%,10px);bottom:calc(150px + env(safe-area-inset-bottom,0px));
-		z-index:21;max-width:88%;padding:5px 10px;border-radius:10px;display:none;pointer-events:none;
-		background:rgba(10,8,22,.80);border:1px solid rgba(107,76,224,.7);color:#ffe9a8;
-		font-size:11px;line-height:1.38;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.4);opacity:.94}
+	/* v50.25 零文字上手：手指图标 + 大动作词，做对立即消失 */
+	#guideTip{position:absolute;left:50%;transform:translate(-50%,10px);bottom:calc(165px + env(safe-area-inset-bottom,0px));
+		z-index:21;max-width:90%;padding:8px 16px;border-radius:16px;display:none;pointer-events:none;
+		background:linear-gradient(160deg,rgba(28,20,52,.95),rgba(12,8,26,.95));border:2px solid #ffd166;
+		color:#ffe066;box-shadow:0 0 24px rgba(255,209,102,.5),0 4px 0 rgba(0,0,0,.45);opacity:.97}
 	#guideTip.on{display:block;animation:guideIn .28s ease-out}
-	#guideTip b{color:#8ef0ff}
+	#guideTip .gt-ico{font-size:30px;display:inline-block;vertical-align:middle;margin-right:8px;animation:gtPoint .9s ease-in-out infinite}
+	#guideTip .gt-act{font-family:'ZCOOL KuaiLe',sans-serif;font-size:19px;font-weight:900;letter-spacing:2px;vertical-align:middle;color:#fff3c4;text-shadow:0 0 12px rgba(255,209,102,.7)}
+	@keyframes gtPoint{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
 	@keyframes guideIn{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,10px)}}
+	#mmLever.tut-glow,.hs-item.primary.tut-glow{animation:tutGlow .8s ease-in-out infinite;z-index:80}
+	.hs-item.primary.tut-glow{outline:3px solid #fff1a8;outline-offset:2px;border-radius:16px}
+	@keyframes tutGlow{0%,100%{filter:drop-shadow(0 0 6px #ffe066)}50%{filter:drop-shadow(0 0 22px #fff1a8) drop-shadow(0 0 34px #ffd166)}}
 	/* v29：星轮委托（阶段性目标） */
 	#missionBar{position:absolute;left:8px;z-index:18;display:none;align-items:center;gap:5px;
 		padding:3px 8px;border-radius:9px;background:rgba(12,10,26,.82);border:1.5px solid #3b2f6e;
@@ -1400,7 +1413,7 @@
 
 	/* ===== 主菜单 / 开始界面（暗黑卡通风） ===== */
 	#mainMenu{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;
-		background:radial-gradient(ellipse at 50% 34%,rgba(64,34,104,.72) 0%,rgba(18,11,38,.97) 56%,rgba(4,3,12,.995) 100%);
+		background:radial-gradient(ellipse at 50% 34%,rgba(64,34,104,.99) 0%,rgba(18,11,38,1) 56%,#04030c 100%);
 		overflow:hidden;transition:opacity .42s ease;}
 	#mainMenu.hide{opacity:0;pointer-events:none;}
 	#mainMenu .mm-stars{position:absolute;inset:0;pointer-events:none;opacity:.6;
@@ -1444,6 +1457,8 @@
 	.mm-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a35b16,0 0 14px rgba(255,190,80,.3);}
 	.mm-btn.sub{font-size:14px;color:#e8ddff;background:linear-gradient(180deg,rgba(62,46,96,.96),rgba(36,24,60,.96));
 		box-shadow:0 3px 0 #1a1030;border:1px solid rgba(192,140,255,.36);}
+	.mm-finger{display:inline-block;animation:mmFinger .8s ease-in-out infinite;-webkit-text-stroke:1px #6b2b12}
+	@keyframes mmFinger{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-8px) rotate(0)}}
 	.mm-help{display:none;position:absolute;inset:0;z-index:5;background:rgba(5,4,14,.95);padding:24px 22px;overflow-y:auto;}
 	.mm-help.on{display:block;}
 	.mm-help h2{font-family:'ZCOOL KuaiLe',sans-serif;color:#ffd166;text-align:center;margin:6px 0 16px;font-size:22px;}
@@ -1626,24 +1641,17 @@
 	<div class="mm-inner">
 		<div class="mm-logo">星轮猎手</div>
 		<div class="mm-sub">STAR HUNTER · 赌徒的轮回</div>
-		<div class="mm-tagline">转动命运之轮，押上你的运气。<br>每一次陨落，都是下一局的筹码。</div>
+		<div class="mm-tagline" style="color:#ffd166">打怪变强 · 爆装继承 · 一局比一局猛</div>
+		<div id="mmEquipLine" style="font-size:11px;color:#9f9bc4;margin:2px 0 4px;text-align:center;line-height:1.6"></div>
 		<div class="mm-pick">— 选择你的命运 —</div>
 		<div class="mm-chars" id="mmChars"></div>
 		<div class="mm-btns">
-			<button class="mm-btn" id="mmStart">▶ 开始游戏</button>
-			<button class="mm-btn sub" id="mmHelpBtn">📖 玩法说明</button>
+			<button class="mm-btn" id="mmStart"><span class="mm-finger">☝</span> 开打</button>
+			<button class="mm-btn sub" id="mmHelpBtn" style="display:none">玩法说明</button>
 		</div>
 	</div>
-	<div class="mm-help" id="mmHelp">
-		<h2>玩法说明</h2>
-		<div class="row"><b>移动：</b>左下摇杆 / WASD 走位，角色自动射击。</div>
-		<div class="row"><b>拉虎机：</b>攒满能量点亮转轴，三连符号触发强化；稀有符号可改变技能机制。</div>
-		<div class="row"><b>构筑：</b>升级三选一强化，集齐羁绊组合激活加成；核心系统决定你的流派。</div>
-		<div class="row"><b>赌场：</b>地图中有轮盘、开箱与赏金委托，赢取金币与稀有材料。</div>
-		<div class="row"><b>轮回：</b>死亡后保留遗产与图鉴，下一局从更强的起点再来。</div>
-		<button class="mm-btn sub close" id="mmHelpClose">返回</button>
-	</div>
-	<div class="mm-ver">v50.20 · 主菜单版</div>
+	<div class="mm-help" id="mmHelp"><button class="mm-btn sub close" id="mmHelpClose">返回</button></div>
+	<div class="mm-ver">v50.25 · 上手零文字</div>
 </div>
 <!-- ===== v50.20：总资产入口（金币库 + 永久金库 合二为一） ===== -->
 <button id="vaultFab" aria-label="总资产"><span style="font-size:18px">💰</span><span>总资产</span></button>
@@ -1695,6 +1703,7 @@
 		<button id="perfBtn" class="mini-btn">⚙ 画质 / 音量</button>
 		<button id="autoBtn" class="mini-btn">自动旋转:关</button>
 		<button id="charBtn" class="mini-btn">切换角色</button>
+		<button id="equipBtn" class="mini-btn" style="color:#ffd166">⚔ 装备</button>
 		<button id="codexBtn" class="mini-btn">图鉴 0/108</button>
 		<button id="shelterBtn" class="mini-btn">🏠 庇护所</button>
 		<button id="lbBtn" class="mini-btn">🏆 排行榜</button>
@@ -1845,6 +1854,7 @@
 <div id="hubSide" aria-label="主城菜单">
 	<button class="hs-item primary" data-h="expedition" aria-label="出征"><i>⚔</i><span>出征</span><small>星陨秘境 · 南门出城</small></button>
 	<button class="hs-item" data-h="forge" aria-label="强化"><i>🔨</i><span>强化</span><small>锻造台 · 花永久金库</small></button>
+	<button class="hs-item" data-h="equip" aria-label="装备"><i>⚔️</i><span>装备</span><small>爆装继承 · 金币洗练</small></button>
 	<button class="hs-item" data-h="talent" aria-label="天赋"><i>🧬</i><span>天赋</span><small>天赋终端 · 星轮树</small></button>
 	<button class="hs-item" data-h="bag" aria-label="背包"><i>🎒</i><span>背包</span><small>本局构筑总览 · 核心/技能/遗物</small></button>
 	<button class="hs-item" data-h="casino" aria-label="赌场"><i>🎰</i><span>赌场</span><small>押注转轴 · 梭哈翻倍</small></button>
@@ -1885,6 +1895,15 @@
 	</div>
 </div>
 
+<!-- v50.23：装备面板（爆装继承 + 金币洗练，金币回收口） -->
+<div id="equipModal" class="modal-mask hidden">
+	<div class="modal-box">
+		<div class="modal-title" style="color:#ffd166;font-size:16px">⚔ 我的装备 · 永久继承</div>
+		<div style="font-size:11px;color:#9f9bc4;margin-bottom:8px;line-height:1.6">打死 Boss / 精英会爆装备，自动带上更好的。装备死了也不掉，下一局开局就带着。</div>
+		<div id="equipBody" class="over-stats"></div>
+		<button class="primary-btn" id="equipClose">返回</button>
+	</div>
+</div>
 <div id="buffFx" class="buff-fx">
 	<div class="bf-card">
 		<div class="bf-ic" id="bfIc">⚔️</div>
@@ -2531,7 +2550,7 @@
 	const PERF = { sfx: 1, music: 1, fx: 2, part: 2, motion: 2, orient: 0 };   // orient: 0=自动 1=竖屏 2=横屏
 	const RUN_ZOOM = 0.80;                 // v50.03：战斗中常驻视野（<1 = 看得更宽）；主城用 0.72
 	// 版本号规则（2026-12-20 起）：主版本锁在 v50，之后每次升级只进小数位 —— v50.01 → v50.02 → v50.03…
-	const APP_VER = 'v50.22';
+	const APP_VER = 'v50.25';
 	(function loadPerf() {
 		let saved = false;
 		try {
@@ -2959,6 +2978,112 @@
 
 	function has(id){ return (G.skillCounts[id] || 0) > 0; }
 
+	// ===================== v50.23 · 正向循环核心：装备继承 / 连败救济 / 图鉴里程碑 =====================
+	// 设计目标：让"打怪→爆装→变强→打更强Boss"成为看得见、摸得着的主循环。
+	const EQUIP_KEY = 'xl_equip_v1';
+	const EQUIP_SLOTS = ['weapon','armor','trinket'];
+	const EQUIP_SLOT_NAME = { weapon:'武器', armor:'护甲', trinket:'饰品' };
+	const EQUIP_SLOT_IC = { weapon:'⚔️', armor:'🛡️', trinket:'💍' };
+	// 词缀库：每条都直接改变玩法数值（不是纯展示）。rarity 越高数值越好。
+	const AFFIX_POOL = [
+		{ id:'atk',   name:'锋利',   desc:'伤害提升',       stat:'dmgMul',   per:0.08, fmt:v=>'伤害 +'+Math.round(v*100)+'%' },
+		{ id:'pierce',name:'穿甲',   desc:'子弹穿透',       stat:'pierce',   per:1,     fmt:v=>'穿透 +'+v },
+		{ id:'crit',  name:'鹰眼',   desc:'暴击率',         stat:'critRate', per:0.05,  fmt:v=>'暴击 +'+Math.round(v*100)+'%' },
+		{ id:'rate',  name:'急速',   desc:'射速提升',       stat:'rateMul',  per:0.10,  fmt:v=>'射速 +'+Math.round(v*100)+'%' },
+		{ id:'hp',    name:'坚韧',   desc:'最大生命',       stat:'maxHpAdd', per:20,    fmt:v=>'生命 +'+v },
+		{ id:'steal', name:'吸血',   desc:'攻击回血',       stat:'lifesteal',per:0.4,   fmt:v=>'吸血 +'+v.toFixed(1) },
+		{ id:'gold',  name:'招财',   desc:'金币获取',       stat:'goldMul',  per:0.15,  fmt:v=>'金币 +'+Math.round(v*100)+'%' },
+		{ id:'speed', name:'疾风',   desc:'移动速度',       stat:'speedMul', per:0.08,  fmt:v=>'移速 +'+Math.round(v*100)+'%' },
+		{ id:'armor', name:'护体',   desc:'减伤',           stat:'armorMul', per:-0.06, fmt:v=>'受伤 -'+Math.round(-v*100)+'%' },
+		{ id:'split', name:'分裂',   desc:'额外弹道',       stat:'extraShot',per:1,     fmt:v=>'弹道 +'+v }
+	];
+	const RARITY = [
+		{ key:1, name:'普通', color:'#9fb2c8', mul:1.0 },
+		{ key:2, name:'精良', color:'#4be0a0', mul:1.8 },
+		{ key:3, name:'稀有', color:'#67b7ff', mul:2.9 },
+		{ key:4, name:'史诗', color:'#c08cff', mul:4.4 },
+		{ key:5, name:'传说', color:'#ffd166', mul:6.5 }
+	];
+	function rarityOf(k){ return RARITY.find(r=>r.key===k) || RARITY[0]; }
+	// 每件装备：{ slot, rar, affix, val }  val = 词缀基础值 × 稀有度倍率
+	function loadEquip(){
+		try { const o = JSON.parse(localStorage.getItem(EQUIP_KEY)||'null');
+			if (o && typeof o==='object') { const r={}; for (const sl of EQUIP_SLOTS) if (o[sl]) r[sl]=o[sl]; return r; }
+		} catch(e){}
+		return {};
+	}
+	let EQUIP = loadEquip();
+	function saveEquip(){ try { localStorage.setItem(EQUIP_KEY, JSON.stringify(EQUIP)); } catch(e){} }
+	function affixDef(id){ return AFFIX_POOL.find(a=>a.id===id) || AFFIX_POOL[0]; }
+	function equipScore(item){
+		if (!item) return 0;
+		const a = affixDef(item.affix);
+		return Math.round((item.val||0) / (a.per||1) * rarityOf(item.rar).mul * 10);
+	}
+	function rollEquip(slot, luck){
+		luck = luck || 0;
+		// 稀有权重：默认偏普通，Boss/高连败提升
+		const r = Math.random() + luck*0.12;
+		let rar = r>0.94?5 : r>0.80?4 : r>0.58?3 : r>0.28?2 : 1;
+		const a = AFFIX_POOL[Math.floor(Math.random()*AFFIX_POOL.length)];
+		const rr = rarityOf(rar);
+		return { slot: slot, rar: rar, affix: a.id, val: +(a.per * rr.mul * (0.85+Math.random()*0.3)).toFixed(3) };
+	}
+	function equipLabel(item){
+		if (!item) return '空';
+		const a = affixDef(item.affix), rr = rarityOf(item.rar);
+		return rr.name + '·' + a.name + ' ' + a.fmt(+(item.val/(a.per||1)).toFixed(2) * a.per);
+	}
+	// 装备加成 → 合并进 mods（在 computeMods 末尾调用）
+	function applyEquipMods(m){
+		for (const sl of EQUIP_SLOTS){
+			const it = EQUIP[sl]; if (!it) continue;
+			const a = affixDef(it.affix);
+			m[a.stat] = (m[a.stat]||0) + (it.val||0);
+		}
+		// 图鉴里程碑：点亮格子给永久全属性（把"只能看"变成"看得见的变强"）
+		const cx = (typeof codexSet!=='undefined' && codexSet) ? codexSet.size : 0;
+		if (cx>=108) m.dmgMul*=1.20; else if (cx>=72) m.dmgMul*=1.12; else if (cx>=36) m.dmgMul*=1.06;
+		// 连败救济：连输越多，下局越轻松（软着陆，不是强行送）
+		const fs = SAVE.failStreak|0;
+		if (fs>=3){ m.dmgMul *= 1 + Math.min(0.30, 0.08*(fs-2)); m.maxHpAdd += 20*(fs-2); }
+	}
+	// 连败计数：死亡+1，通关清零（在 triggerGameOver / triggerVictory 里调用）
+	function noteDefeat(){ SAVE.failStreak = (SAVE.failStreak|0)+1; writeSave(); }
+	function noteVictory(){ SAVE.failStreak = 0; writeSave(); }
+	function giftText(){
+		const fs = SAVE.failStreak|0;
+		if (fs>=3) return '🎁 命运馈赠 Lv.'+Math.min(9,fs-2)+' · 伤害与生命提升';
+		return '';
+	}
+	// 爆装：击杀时调用，返回是否爆出 + 是否被装备
+	function maybeDropEquip(isBoss, isElite, luck){
+		// v50.24：打怪必有一次回报 —— 小怪也有概率爆装 + 伪保底，杜绝"打怪没意义/正向循环断链"
+		G.killsSinceEquip = (G.killsSinceEquip|0) + 1;
+		const emptySlots = EQUIP_SLOTS.filter(sl=>!EQUIP[sl]);
+		// 保底：距上次爆装 8 杀必爆；装备没凑齐时空槽优先（新手快速集齐 3 件，立刻变强）
+		const guaranteed = G.killsSinceEquip >= 8;
+		let chance = isBoss ? 1 : (isElite ? 0.5 : 0.05 + Math.min(0.55, G.killsSinceEquip*0.07));
+		if (emptySlots.length < 3 && !isBoss && !isElite) chance *= 0.5;  // 集齐后小怪爆率减半，避免刷屏
+		if (!guaranteed && Math.random() > chance) return null;
+		G.killsSinceEquip = 0;
+		// 优先填空槽
+		const slot = emptySlots.length ? emptySlots[Math.floor(Math.random()*emptySlots.length)]
+			: EQUIP_SLOTS[Math.floor(Math.random()*EQUIP_SLOTS.length)];
+		const item = rollEquip(slot, (luck||0) + (isBoss?0.4:0) + (SAVE.failStreak>=3?0.3:0));
+		const old = EQUIP[slot];
+		const better = !old || equipScore(item) > equipScore(old);
+		if (better){
+			EQUIP[slot] = item; saveEquip(); modsDirty();
+			showToast('⚔ 爆出' + (old?'更强':'新') + EQUIP_SLOT_NAME[slot] + '：' + equipLabel(item));
+			try { bubbleTip('装备升级 · 永久保留', equipLabel(item), rarityOf(item.rar).color); } catch(e){}
+		} else {
+			showToast('爆出' + EQUIP_SLOT_NAME[slot] + '（不如现有，已丢弃）');
+		}
+		G._lastEquipDrop = { item, better };
+		return { item, better };
+	}
+
 	// ===================== v25：自检系统 Inspector（注册制巡检 + 红屏异常） =====================
 	const INSPECT_KEY = 'xl_inspect_v1';
 	const Inspector = {
@@ -3299,6 +3424,8 @@
 		if (G.evo && typeof EVO_LIST !== 'undefined') {
 			for (const _ek in G.evo) { const _ed = EVO_LIST.find(x => x.id === _ek); if (_ed) _ed.mod(m); }
 		}
+		// v50.23：永久装备 + 图鉴里程碑 + 连败救济 进入乘区
+		try { applyEquipMods(m); } catch(e){}
 		return m;
 	}
 
@@ -4822,7 +4949,7 @@
 		overModal.classList.add('hidden'); resetOverButtons();
 		const _ot = document.getElementById('overTitle'); if (_ot) { _ot.textContent = '星轮陨落'; _ot.style.color = '#ff7a90'; }
 
-		const m = getMods();
+		modsDirty(); const m = getMods();   // v50.23 确保装备/连败加成进开局属性
 		const maxHp = Math.round((G.character.hp + m.maxHpAdd) * m.maxHpMul * (has('glass_cannon') ? 0.6 : 1));
 		G.player = {
 			x: 0, y: 190, radius: 18,        // 出生在主城安全区，走出去才开战
@@ -4856,6 +4983,13 @@
 		// 护盾要在技能结算之后加：grantSkill 会用 getMods() 重算 maxShield
 		if (hasT('guard')) { G.player.maxShield += 60; G.player.shield += 60; }
 		showToast(hasT('first') ? '天赋生效' : '自动射击已开');
+		// v50.23：开局播报永久装备与命运馈赠（让"我变强了"可见）
+		setTimeout(()=>{ try{ const eq=EQUIP_SLOTS.filter(sl=>EQUIP[sl]).map(sl=>EQUIP_SLOT_IC[sl]+EQUIP_SLOT_NAME[sl]);
+			const g=giftText(); const parts=[];
+			if(eq.length) parts.push('装备 '+eq.join(' '));
+			if(g) parts.push(g);
+			if(parts.length) showToast(parts.join(' · '));
+		}catch(e){} }, 900);
 	}
 
 	function generateWorld() {
@@ -5119,8 +5253,9 @@
 				ladderMax: Math.max(0, s.ladderMax | 0), tierPick: Math.max(0, s.tierPick | 0), wins: Math.max(0, s.wins | 0),
 				playerName: String(s.playerName || '').slice(0, 8), bestScore: Math.max(0, s.bestScore | 0), bestTier: Math.max(0, s.bestTier | 0), bestWon: s.bestWon ? 1 : 0,
 				coins: Math.max(0, s.coins | 0),
-				skins: s.skins || {}, shards: Math.max(0, s.shards | 0), skinOn: s.skinOn || null, walletMerged: s.walletMerged | 0 };   // v43/v50.20：外观 + 总资产迁移标记
-		} catch (e) { return { gold: 0, last: Date.now(), talents: {}, forge: {}, ladderMax: 0, tierPick: 0, wins: 0, playerName: '', bestScore: 0, bestTier: 0, bestWon: 0, coins: 0, walletMerged: 0 }; }
+				skins: s.skins || {}, shards: Math.max(0, s.shards | 0), skinOn: s.skinOn || null, walletMerged: s.walletMerged | 0,
+				failStreak: Math.max(0, s.failStreak | 0) };   // v43/v50.20：外观 + 总资产迁移标记
+		} catch (e) { return { gold: 0, last: Date.now(), talents: {}, forge: {}, ladderMax: 0, tierPick: 0, wins: 0, playerName: '', bestScore: 0, bestTier: 0, bestWon: 0, coins: 0, walletMerged: 0, failStreak: 0 }; }
 	}
 	function writeSave() { try { SAVE.coins = Math.max(0, SAVE.gold | 0); SAVE.last = Date.now(); localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); } catch (e) {} }
 	let SAVE = loadSave();
@@ -9980,6 +10115,8 @@
 		const m = getMods(), zone = getZoneAt(e.x, e.y);
 		gainXP(ExperienceCurve.xpFor(Math.round((e.isBoss ? 52 : 13) * (1 + zone.id * 0.2) * m.xpMul * chainMul()), G.time));   // v38：连杀倍率也算进经验   // v36：经验掉落亚线性
 		addCoins(Math.round((e.isBoss ? 65 : 10) * (1 + zone.id * 0.22) * m.goldMul * (1 + m.bounty)), e.x, e.y);
+		// v50.24：普通怪也爆装（带伪保底），让"打怪→变强"从第一只怪就开始
+		if (!e.isBoss && !e.isElite && !e.isOutsider) { try { maybeDropEquip(false, false, 0); } catch(err){} }
 		if (Math.random() < 0.15 + m.dropRate) {
 			G.pickups.push({ x: e.x, y: e.y, type: 'coin', value: Math.round(8 * m.goldMul), radius: 7, life: 12, color: '#ffd166' });
 		}
@@ -9995,11 +10132,13 @@
 			} else {
 				bubbleTip('Boss 已击杀', '掉落大量金币', '#ffd24a');
 				showToast('Boss 倒下！');
+				try { maybeDropEquip(true, false, 0.3); } catch(err){}   // v50.23 Boss 必爆装（高稀有权）
 				if (e._wild) openSkillChoice('Boss 掉落', { kind: 'main' });   // 野 Boss（地图 POI 的赌场代理人）不掉试炼进度
 				else onBossDefeated(e);
 			}
 		} else if (e.isElite) {
 			addShake(7); G.ultCharge = clamp(G.ultCharge + 12, 0, 100);
+			try { maybeDropEquip(false, true, 0); } catch(err){}   // v50.23 精英爆装
 			// 开局 20 秒内不弹精英三选一，避免刚进场就被打断
 			if (G.time > 20 && Math.random() < 0.5) openSkillChoice('精英掉落', { kind: 'sub' });
 		}
@@ -10983,30 +11122,41 @@
 		tutHide();
 		try { localStorage.setItem(TUT_KEY, '1'); } catch (e) {}
 	}
+	function tutGlow(sel, on){
+		const el = sel ? document.querySelector(sel) : null;
+		if (el) el.classList.toggle('tut-glow', !!on);
+	}
+	function tutClearGlow(){ tutGlow('#mmLever', false); tutGlow('.hs-item.primary', false); }
 	function tutTick(dt){
-		if (!G.started || G.gameOver) { tutHide(); return; }
-		if (!G.tut) G.tut = { step: tutFinished() ? 9 : 0, moved: 0, spin: 0, t: 0 };
+		if (!G.started || G.gameOver) { tutHide(); tutClearGlow(); return; }
+		if (!G.tut) G.tut = { step: tutFinished() ? 9 : 0, moved: 0, t: 0 };
 		const T = G.tut;
-		if (T.step >= 9) { tutHide(); return; }
+		if (T.step >= 9) { tutHide(); tutClearGlow(); return; }
 		T.t += dt;
 		const p = G.player; if (!p) return;
 		if (T.step === 0) {
-			T.moved = Math.max(T.moved, Math.hypot(p.x - (T.x0 == null ? (T.x0 = p.x) : T.x0), p.y - (T.y0 == null ? (T.y0 = p.y) : T.y0)));
-			tutSay('<b>移动 = 唯一操作</b><br>拖动屏幕走位，炮火自动锁最近敌人');
-			if (T.moved > 90) { T.step = 1; playSfx('skill'); }
+			// 第一步：主城里点黄色「出征」按钮进战斗
+			if (HUB.on) {
+				tutSay('<span class="gt-ico">👇</span><span class="gt-act">点出征</span>');
+				tutGlow('.hs-item.primary', true);
+			} else {
+				tutClearGlow(); T.step = 1; T.t = 0; playSfx('skill');
+			}
 		} else if (T.step === 1) {
-			if (!HUB.on) tutSay('<b>拉杆 = 老虎机</b><br>绿免费 · 蓝 5 金 · 金超频 15 金 · 满充能才 ×1.00');   // v43：主城里不再挂常驻教学
-			if ((G.spins || 0) > 0) { T.step = 2; playSfx('skill'); tutSay('<b>升级就选卡</b><br>技能 + 核心道具 = 你的流派，凑齐三件套会「形态质变」'); T.t = 0; }
+			T.moved = Math.max(T.moved, Math.hypot(p.x - (T.x0 == null ? (T.x0 = p.x) : T.x0), p.y - (T.y0 == null ? (T.y0 = p.y) : T.y0)));
+			tutSay('<span class="gt-ico">👆</span><span class="gt-act">拖动走位</span>');
+			if (T.moved > 80) { T.step = 2; T.t = 0; tutGlow('#mmLever', true); playSfx('skill'); }
 		} else if (T.step === 2) {
-			if (T.t > 6) tutMarkDone();
+			tutSay('<span class="gt-ico">👇</span><span class="gt-act">拉一下</span>');
+			if ((G.spins || 0) > 0 || T.t > 14) { tutClearGlow(); tutMarkDone(); playSfx('skill'); }
 		}
-		// v38：避让放最后 —— 有敌人贴近（<200px）或停留超 10 秒就收起，安全后再放回
 		const elT = document.getElementById('guideTip');
 		if (elT && G._tutHtml) {
-			const stale = HUB.on || (G.time || 0) - (G._tutAt || 0) > 10;   // v43：一进城就收教学条
-			const danger = (G.enemies || []).some(e => !e._dead && e.hp > 0 && dist2(e.x, e.y, p.x, p.y) < 200 * 200);
+			// 主城不隐藏引导；战斗中敌人贴近才收起；单步超 12 秒也收起防卡
+			const danger = !HUB.on && (G.enemies || []).some(e => !e._dead && e.hp > 0 && dist2(e.x, e.y, p.x, p.y) < 170 * 170);
+			const stale = T.t > 12;
 			elT.classList.toggle('on', !stale && !danger);
-			if (stale) G._tutHtml = null;
+			if (stale) { G._tutHtml = null; tutClearGlow(); }
 		}
 	}
 	// ===================== v29：星轮委托（阶段性目标，60 秒一轮） =====================
@@ -12303,7 +12453,20 @@
 		const ct = CONTRACTS.find(c => c.id === G.contract);
 		const relicChips = (G.relics || []).map(id => { const r = RELICS.find(x => x.id === id); return r ? `<span class="ov-chip">${r.ic} ${r.name}</span>` : ''; }).join('');
 		const tier = G.ladder | 0;
+		// v50.23：下局目标 + 永久装备，放最顶部，让"退出有看得见的下局目标"
+		const eqHtml = EQUIP_SLOTS.map(sl=>{ const it=EQUIP[sl];
+			return `<span class="ov-chip" style="border-color:${it?rarityOf(it.rar).color:'#555'};color:${it?rarityOf(it.rar).color:'#888'}">${EQUIP_SLOT_IC[sl]}${EQUIP_SLOT_NAME[sl]} ${it?equipLabel(it):'空'}</span>`;
+		}).join('');
+		const nextGoal = victory
+			? (SAVE.ladderMax|0) < 10 ? `🏆 下一目标：挑战星轮 ${(SAVE.ladderMax|0)+1} 重庄家，爆传说装备` : '🏆 继续无尽 · 冲击更高评分'
+			: (G.kills|0) < 30 ? '🎯 下局目标：活过 2 分钟，击杀 30 只怪，爆第一件装备'
+			: '🎯 下局目标：打倒庄家，爆一件精良以上装备';
+		const fs2 = SAVE.failStreak|0;
+		const goalHtml = `<div class="ov-sec" style="color:#8ef0c8;font-weight:900;font-size:13px;text-align:center">${nextGoal}</div>`
+			+ `<div class="ov-sec" style="color:#ffd166">🎁 永久装备（死了还在） </div><div class="ov-chips">${eqHtml}</div>`
+			+ (fs2>=3 ? `<div class="ov-sec" style="color:#ff9ec4">🎁 已连败 ${fs2} 局 · 下局自动获得命运馈赠（伤害/生命提升）</div>` : '');
 		return `
+			${goalHtml}
 			<div class="ov-grid">
 				<div class="ov-cell"><div class="ov-k">存活</div><div class="ov-v">${mmss}</div></div>
 				<div class="ov-cell"><div class="ov-k">击杀</div><div class="ov-v">${G.kills}</div></div>
@@ -12329,6 +12492,7 @@
 	function triggerGameOver() {
 		if (G.gameOver) return;
 		G.gameOver = true; G.spinning = false; G.autoSpin = false; stopSlotWhirr();
+		try { noteDefeat(); } catch(e){}   // v50.23 连败计数
 		const paid = (G.trial && G.trial.paid) || 0;
 		const banked = Math.max(0, (G.player ? G.player.coins : 0) - paid);
 		bankGold(banked);
@@ -12361,7 +12525,7 @@
 		const tier = G.ladder | 0, max = SAVE.ladderMax | 0;
 		let unlocked = false;
 		if (tier >= max && max < LADDER_MAX) { SAVE.ladderMax = max + 1; SAVE.tierPick = max + 1; unlocked = true; }
-		SAVE.wins = (SAVE.wins | 0) + 1; writeSave(); syncLadderChip();
+		SAVE.wins = (SAVE.wins | 0) + 1; try { noteVictory(); } catch(e){} writeSave(); syncLadderChip();   // v50.23 通关清连败
 		const ot = document.getElementById('overTitle'); if (ot) { ot.textContent = '🏆 试炼通过 · 星轮 ' + tier + ' 重'; ot.style.color = '#ffd24a'; }
 		const bNow = (G.enemies || []).find(e => e.isBoss && !e.isOutsider); if (bNow) G.lastBossName = bNow.name;
 		overStats.innerHTML = '<div class="ov-sec" style="color:#7bffcf;font-weight:900">' + (unlocked ? '🎉 已解锁 星轮阶位 ' + SAVE.ladderMax + ' 重' : (tier > 0 ? '已通关本重 · 继续挑战更高重' : '')) + '</div>'
@@ -14370,6 +14534,62 @@
 		if (window.__joyReset) window.__joyReset();
 	}
 
+	// ===================== v50.23 · 装备面板逻辑（爆装继承 + 金币洗练回收口） =====================
+	(function initEquipPanel(){
+		const modal = document.getElementById('equipModal');
+		const body = document.getElementById('equipBody');
+		if (!modal || !body) return;
+		const WASH_BASE = 300;   // 洗练基础花费
+		function washCost(slot){ const it=EQUIP[slot]; const n=(it&&it.washed)|0; return WASH_BASE*(1+n); }
+		function render(){
+			let html = '<div style="font-size:11px;color:#8ef0c8;margin-bottom:6px">总资产 '+Math.max(0,SAVE.gold|0)+' 金 · 洗练会花金币，让金币持续有用</div>';
+			for (const sl of EQUIP_SLOTS){
+				const it = EQUIP[sl], rr = it?rarityOf(it.rar):null;
+				const cost = washCost(sl);
+				const label = it ? equipLabel(it) : '还没有 · 打死 Boss 爆一个';
+				const col = rr ? rr.color : '#888';
+				html += `<div class="eq-slot">
+					<div class="eq-ic">${EQUIP_SLOT_IC[sl]}</div>
+					<div class="eq-info"><div class="eq-n" style="color:${col}">${EQUIP_SLOT_NAME[sl]} · ${label}</div>
+					<div class="eq-d">${it ? ('评分 '+equipScore(it)+' · 已洗练 '+(it.washed|0)+' 次') : '击杀 Boss 或精英有几率爆出'}</div></div>
+					<button class="eq-btn" data-w="${sl}" ${(!it)||(SAVE.gold|0)<cost?'disabled':''}>${it?('洗练 '+cost+'金'):'—'}</button>
+				</div>`;
+			}
+			const cx = (typeof codexSet!=='undefined'&&codexSet)?codexSet.size:0;
+			html += `<div style="font-size:10.5px;color:#9f9bc4;margin-top:8px;line-height:1.6">📖 图鉴已点亮 ${cx}/108 格 → 伤害加成 ${cx>=108?'+20%':cx>=72?'+12%':cx>=36?'+6%':'+0%'}<br>🎁 连败 ${SAVE.failStreak|0} 局 ${(SAVE.failStreak|0)>=3?'· 下局有命运馈赠':''}</div>`;
+			body.innerHTML = html;
+			body.querySelectorAll('button[data-w]').forEach(b=>b.addEventListener('click',()=>{
+				const sl=b.getAttribute('data-w'), it=EQUIP[sl]; if(!it) return;
+				const cost=washCost(sl); if((SAVE.gold|0)<cost){ showToast('金币不够'); return; }
+				SAVE.gold-=cost; SAVE.coins=SAVE.gold;
+				const a=affixDef(it.affix), rr=rarityOf(it.rar);
+				let nrar=it.rar;
+				if(Math.random()<0.18 && nrar<5) nrar++;
+				const nrr=rarityOf(nrar);
+				it.rar=nrar;
+				it.val=+(a.per*nrr.mul*(0.85+Math.random()*0.5)).toFixed(3);
+				it.washed=(it.washed|0)+1;
+				saveEquip(); writeSave(); modsDirty();
+				showToast('洗练成功：' + equipLabel(it) + (nrar>rr.key?' · 升阶！':''));
+				render();
+			}));
+		}
+		window.openEquip = () => { render(); modal.classList.remove('hidden'); G.pausedByModal=true; try{ensureAudio();}catch(e){} };
+		window.closeEquip = () => { modal.classList.add('hidden'); if(G.started&&!G.gameOver) G.pausedByModal=false; };
+		const eb=document.getElementById('equipBtn'); if(eb) eb.addEventListener('click',()=>window.openEquip());
+		const ec=document.getElementById('equipClose'); if(ec) ec.addEventListener('click',()=>window.closeEquip());
+		modal.addEventListener('click',e=>{ if(e.target===modal) window.closeEquip(); });
+		document.addEventListener('click',e=>{
+			const t=e.target.closest && e.target.closest('[data-h="equip"]');
+			if(t){ e.preventDefault(); e.stopPropagation(); window.openEquip(); }
+		},true);
+		const prevClose = window.__closeOverlay;
+		window.__closeOverlay = function(){
+			if(!modal.classList.contains('hidden')){ window.closeEquip(); return true; }
+			return prevClose ? prevClose.apply(this,arguments) : false;
+		};
+	})();
+
 	// ===================== 事件绑定与启动 =====================
 	// v12：三个按钮已删除，拉杆/键盘为唯一入口
 	document.getElementById('codexBtn').addEventListener('click', () => { ensureAudio(); openCodex(); });
@@ -14573,6 +14793,12 @@
 			});
 			charsBox.appendChild(card);
 		});
+		// v50.23：主菜单显示永久装备 + 连败救济，让新手一进来就看到"我会带着装备变强"
+		try { const el=document.getElementById('mmEquipLine'); if(el){
+			const eq=EQUIP_SLOTS.filter(sl=>EQUIP[sl]).map(sl=>EQUIP_SLOT_IC[sl]+EQUIP_SLOT_NAME[sl]);
+			el.textContent = eq.length ? ('⚔ 我的装备 '+eq.join(' ')) : '⚔ 暂无装备 · 打怪就爆';
+			const fs=SAVE.failStreak|0; if(fs>=3) el.innerHTML += '<br><span style="color:#ff9ec4">🎁 连败救济已就绪 · 下局更轻松</span>';
+		}} catch(e){}
 		const begin = () => {
 			helpBox.classList.remove('on');
 			menu.classList.add('hide');
@@ -14605,6 +14831,9 @@
 		window.closeVault = close;
 		// 供原生返回键调用：关掉当前最上层面板，返回 true 表示已消费按键
 		window.__closeOverlay = () => {
+			// v50.23：装备面板最优先关闭（面板逻辑 IIFE 早于此处定义，故在此兜底）
+			const em = document.getElementById('equipModal');
+			if (em && !em.classList.contains('hidden')) { window.closeEquip && window.closeEquip(); return true; }
 			if (G.vaultOpen) { close(); return true; }
 			const hb = document.getElementById('mmHelp');
 			if (hb && hb.classList.contains('on')) { hb.classList.remove('on'); return true; }
@@ -14692,6 +14921,12 @@
 		},
 		trial: { state: () => ({ tier: G.ladder | 0, act: G.trial ? G.trial.act : 1, cleared: G.trial ? (G.trial.cleared || 0) : 0, max: G.trial ? G.trial.max : 3, won: !!(G.trial && G.trial.won), relics: (G.relics || []).slice(), contract: G.contract || null }),
 			LADDER, LADDER_MAX, ladderCfg, RELICS, CONTRACTS, TRIAL_ACTS, cfg: () => runCfg(), applyRelic, applyContract, openRelicChoice, openContractChoice, triggerVictory, onBossDefeated, cycleLadder, syncLadderChip, refresh: refreshRunStats, save: () => SAVE },
+		// v50.23：正向循环核心系统暴露给验收/调试
+		equip: { slots: EQUIP_SLOTS, get: () => EQUIP, set: (o)=>{ EQUIP=o||{}; saveEquip(); modsDirty(); }, roll: rollEquip, drop: maybeDropEquip,
+			score: equipScore, label: equipLabel, rarity: rarityOf, affixes: AFFIX_POOL, apply: applyEquipMods,
+			fail: ()=>SAVE.failStreak|0, setFail: (n)=>{ SAVE.failStreak=n|0; writeSave(); modsDirty(); }, gift: giftText,
+			summary: ()=>runSummaryHTML(false,0) },
+		codexSize: () => (typeof codexSet!=='undefined'&&codexSet)?codexSet.size:0,
 		dash: () => false, passive: emitPassive, damagePlayer, frenzy: { add: addFrenzy, state: () => ({ v: +(G.frenzy || 0).toFixed(1), on: +(G.frenzyOn || 0).toFixed(1) }), start: startFrenzy },
 		chain: { state: () => ({ n: G.chain || 0, lv: G.chainLv || 0, best: G.chainBest || 0 }), reset: chainReset },
 		graze: { state: () => ({ n: G.graze || 0, acc: G.grazeAcc || 0 }), tick: grazeTick },
