@@ -1,7 +1,7 @@
 {
-  "version": "v50.26",
+  "version": "v50.27",
   "url": "https://nanj3504-dotcom.github.io/-/index.html",
-  "md5": "0eacddf93793a48a9fe8de62ea7bbe8d",
-  "note": "更新提示改为游戏主题弹窗·启动自动检查·立即更新或继续玩",
+  "md5": "c70028cdef4fb46f50ab6af29b1b7b39",
+  "note": "引导改滞后触发·武器5形态·子弹5形态·命中打击特效·更新日志·结算精简",
   "force": "1"
 }
