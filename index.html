@@ -1170,6 +1170,20 @@
 	.upd-go,.upd-later{width:100%;padding:11px;border-radius:12px;font-family:'ZCOOL KuaiLe',sans-serif;font-weight:900;font-size:15px;cursor:pointer;border:2px solid #241a3f}
 	.upd-go{color:#3b2200;background:linear-gradient(180deg,#ffe9a8,#f0a93c);box-shadow:0 3px 0 #a35b16}
 	.upd-later{color:#c9c4ee;background:linear-gradient(180deg,rgba(62,46,96,.96),rgba(36,24,60,.96));border-color:rgba(192,140,255,.36);font-size:13px}
+	/* v50.27：更新日志面板 —— 缩句+日期，一眼扫完 */
+	#logMask{position:fixed;inset:0;z-index:100001;display:none;align-items:center;justify-content:center;background:rgba(6,4,16,.82);padding:20px;backdrop-filter:blur(3px)}
+	#logMask.on{display:flex}
+	.log-box{width:min(92vw,400px);max-height:78vh;overflow:auto;padding:18px 16px 16px;border-radius:18px;
+		background:linear-gradient(180deg,#2a2050,#140d28);border:2px solid rgba(255,209,102,.55);
+		box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 30px rgba(192,140,255,.22)}
+	.log-h{font-family:'ZCOOL KuaiLe',sans-serif;font-size:19px;color:#ffd166;text-align:center;margin-bottom:2px}
+	.log-sub{font-size:10px;color:#8c86b8;text-align:center;margin-bottom:12px}
+	.log-item{border-left:3px solid #ffd166;padding:6px 0 8px 10px;margin-bottom:10px;background:rgba(255,255,255,.025);border-radius:0 10px 10px 0}
+	.log-v{font-size:13px;font-weight:900;color:#ffe066}
+	.log-d{font-size:10px;color:#9f9bc4;margin-left:8px;font-weight:400}
+	.log-lines{margin-top:5px;font-size:11.5px;color:#cfc9f0;line-height:1.75}
+	.log-lines b{color:#8ef0c8;font-weight:700}
+	.log-close{width:100%;margin-top:6px;padding:10px;border-radius:12px;cursor:pointer;font-family:'ZCOOL KuaiLe',sans-serif;font-weight:900;font-size:14px;color:#3b2200;background:linear-gradient(180deg,#ffe9a8,#f0a93c);border:2px solid #241a3f;box-shadow:0 3px 0 #a35b16}
 	.upd-go:active,.upd-later:active{transform:translateY(2px)}
 	.perf-ok { width: 100%; padding: 10px; border-radius: 12px; border: 2px solid #241a3f; font-size: 14px; font-weight: 900;
 		color: #10301f; background: linear-gradient(180deg, #7ff0c8, #2fd39c); box-shadow: 0 4px 0 #12795a; }
@@ -1668,7 +1682,7 @@
 		</div>
 	</div>
 	<div class="mm-help" id="mmHelp"><button class="mm-btn sub close" id="mmHelpClose">返回</button></div>
-	<div class="mm-ver">v50.26 · 更新提示焕新</div>
+	<div class="mm-ver">v50.27 · 视觉与引导升级</div>
 </div>
 <!-- ===== v50.20：总资产入口（金币库 + 永久金库 合二为一） ===== -->
 <button id="vaultFab" aria-label="总资产"><span style="font-size:18px">💰</span><span>总资产</span></button>
@@ -1742,8 +1756,9 @@
 			<div class="perf-row"><span>动态强度</span><div class="perf-seg" data-k="motion"><b data-v="0">关</b><b data-v="1">柔和</b><b data-v="2">标准</b></div></div>
 			<div class="perf-row"><span>屏幕方向</span><div class="perf-seg" data-k="orient"><b data-v="0">自动</b><b data-v="1">竖屏</b><b data-v="2">横屏</b></div></div>
 			<div class="perf-tip">特效 / 粒子调低更省电、更稳帧；「动态强度」管抖屏·变焦·顿帧；「屏幕方向」锁定竖屏 / 横屏，或跟随手机自动旋转</div>
-			<div id="verLine" style="text-align:center;font-size:11px;letter-spacing:2px;color:#7a6fa6;margin:2px 0 6px">v50.01</div>
+			<div id="verLine" style="text-align:center;font-size:11px;letter-spacing:2px;color:#7a6fa6;margin:2px 0 6px">v50.27</div>
 			<div class="perf-row" id="updRow"><span>版本更新</span><button id="checkUpdBtn" class="mini-btn">检查更新</button></div>
+			<div class="perf-row"><span>更新日志</span><button id="logBtn" class="mini-btn">查看</button></div>
 			<button id="inspectBtn" class="perf-ok" style="margin-bottom:8px">自检日志</button>
 			<button id="inspectTest">⚠ 模拟一次异常（预览红屏）</button>
 			<button id="perfOK" class="perf-ok">完成</button>
@@ -2567,7 +2582,7 @@
 	const PERF = { sfx: 1, music: 1, fx: 2, part: 2, motion: 2, orient: 0 };   // orient: 0=自动 1=竖屏 2=横屏
 	const RUN_ZOOM = 0.80;                 // v50.03：战斗中常驻视野（<1 = 看得更宽）；主城用 0.72
 	// 版本号规则（2026-12-20 起）：主版本锁在 v50，之后每次升级只进小数位 —— v50.01 → v50.02 → v50.03…
-	const APP_VER = 'v50.26';
+	const APP_VER = 'v50.27';
 	(function loadPerf() {
 		let saved = false;
 		try {
@@ -8182,6 +8197,40 @@
 	})();
 
 
+
+	// ===== v50.27：更新日志（缩句 + 日期，快节奏一眼扫完）=====
+	function initUpdateLog(){
+		const LOGS = [
+			{ v:'v50.27', d:'12-21', lines:['引导改「卡壳才提示」·≤3字·几秒消失','武器按形态变形·子弹5形态各画各的','命中加形态打击特效·爆裂反馈','结算砍术语墙·只留看得懂的','新增更新日志·每次改动有据可查'] },
+			{ v:'v50.26', d:'12-21', lines:['更新提示改游戏主题弹窗·启动自动查版本','立即更新 / 继续玩 两段式'] },
+			{ v:'v50.25', d:'12-21', lines:['删说明页·开打大按钮·做中学三步引导'] },
+			{ v:'v50.24', d:'12-20', lines:['打怪爆装永久继承·金币洗练·连败救济','图鉴加成·3秒开局'] }
+		];
+		const mask = document.getElementById('logMask');
+		const list = document.getElementById('logList');
+		if (!mask || !list) return;
+		list.innerHTML = LOGS.map(o =>
+			'<div class="log-item"><span class="log-v">' + o.v + '</span><span class="log-d">' + o.d + '</span>' +
+			'<div class="log-lines">' + o.lines.map(t => '· ' + t.replace(/^([^·]{2,6})(·|：)/, '<b>$1$2</b>')).join('<br>') + '</div></div>'
+		).join('');
+		window.openUpdateLog = () => { mask.classList.add('on'); try { ensureAudio(); } catch(e){} };
+		window.closeUpdateLog = () => mask.classList.remove('on');
+		const cb = document.getElementById('logClose');
+		if (cb) cb.addEventListener('click', window.closeUpdateLog);
+		// 返回键接入（在 initVault 的最终 __closeOverlay 之前先挂一层，最终层再兜底）
+		const prev = window.__closeOverlay;
+		window.__closeOverlay = function(){
+			if (mask.classList.contains('on')) { window.closeUpdateLog(); return true; }
+			return prev ? prev.apply(this, arguments) : false;
+		};
+	}
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initUpdateLog); else initUpdateLog();
+
+	// v50.27：设置里「更新日志」按钮绑定（DOM 已就绪则直接绑，否则等加载完）
+	(function bindLogBtn(){
+		function doBind(){ const b=document.getElementById('logBtn'); if(b && !b._bound){ b._bound=1; b.addEventListener('click',()=>window.openUpdateLog&&window.openUpdateLog()); } }
+		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', doBind); else doBind();
+	})();
 	// ===== v50.26：游戏内暗黑主题更新弹窗（Java 通过 __showUpdate 调用） =====
 	function initUpdateDialog(){
 		const mask=document.getElementById('updMask');
@@ -9625,7 +9674,8 @@
 			c_laser: cs.form === 'laser', c_blackhole: cs.form === 'blackhole', c_arc: cs.form === 'arc',
 			c_boom: cs.form === 'boomerang', c_retrigger: cs.retrigger || 0, c_overkill: !!cs.hooks.overkill,
 			c_fire: fl.burn ? 1 : 0, c_slow: fl.slow ? 1 : 0, c_stun: fl.stun ? 1 : 0,
-			ov: CORE.overload.on
+			ov: CORE.overload.on,
+			vshape: (FORM_RT.bullet || cs.form || 'normal')   // v50.27：子弹形态视觉标记
 		};
 		if (CORE.overload.on) { b.radius *= 1.14; b.life *= 1.08; }
 		G.projectiles.push(b);
@@ -10708,6 +10758,111 @@
 		ctx.restore();
 	}
 
+	// ============ v50.27 视觉层：子弹形态 / 武器形态 / 命中打击反馈（视觉>数值） ============
+	// 命中瞬间：按子弹形态给不同的打击反馈，纯视觉符号，让"打得爽"不靠读数字
+	function bulletHitFX(pr, e){
+		const shape = pr.vshape || 'normal';
+		const col = pr.color || '#9ef7ff';
+		const ang = Math.atan2(e.y - pr.y, e.x - pr.x);
+		const px = pr.x, py = pr.y, now = G.time || 0;
+		spawnHitSpark(px, py, ang, shape==='boom' ? '#ffcf6b' : '#fff3c4', shape==='boom'?1.35:1);
+		if (shape === 'laser') {
+			G.effects.push({ type:'hitSpark', x:px, y:py, a:ang, color:'#ffffff', life:0.12, maxLife:0.12, seed:Math.random()*6.28, pw:1.7 });
+		} else if (shape === 'homing') {
+			spawnHitSpark(px, py, ang+0.85, col, 0.8); spawnHitSpark(px, py, ang-0.85, col, 0.8);
+		} else if (shape === 'spread') {
+			spawnHitSpark(px, py, ang-0.5, col, 0.7); spawnHitSpark(px, py, ang+0.5, col, 0.7);
+		} else if (shape === 'pierce') {
+			spawnHitSpark(px, py, ang, col, 1.3); spawnHitSpark(px, py, ang+Math.PI, col, 0.9);
+		} else if (shape === 'boom') {
+			if (now - (G._lastBoomFX||-9) > 0.09) { G._lastBoomFX = now; G.effects.push({ type:'impact', x:px, y:py, color:'#ff9d4c', life:0.22, maxLife:0.22, seed:Math.random()*6.28, pw:0.62 }); }
+		}
+	}
+	// 子弹本体按形态画不同外形（原本只有楔形/镰刀两种，现在 5 形态一眼可辨）
+	function drawShapeBullet(pr, sx, sy, ux, uy, len, wid){
+		const col = pr.color || '#9ef7ff';
+		const shape = pr.vshape || 'normal';
+		const nx = -uy, ny = ux;
+		ctx.save();
+		if (shape === 'laser') {
+			ctx.globalAlpha=0.22; ctx.strokeStyle=col; ctx.lineWidth=wid*2.2;
+			ctx.beginPath(); ctx.moveTo(sx-ux*len*1.6,sy-uy*len*1.6); ctx.lineTo(sx+ux*len,sy+uy*len); ctx.stroke();
+			ctx.globalAlpha=1; ctx.strokeStyle=col; ctx.lineWidth=Math.max(1.6,wid*0.55);
+			ctx.beginPath(); ctx.moveTo(sx-ux*len*1.2,sy-uy*len*1.2); ctx.lineTo(sx+ux*len*1.1,sy+uy*len*1.1); ctx.stroke();
+			ctx.strokeStyle='#ffffff'; ctx.lineWidth=Math.max(1,wid*0.22);
+			ctx.beginPath(); ctx.moveTo(sx-ux*len*0.6,sy-uy*len*0.6); ctx.lineTo(sx+ux*len*1.05,sy+uy*len*1.05); ctx.stroke();
+		} else if (shape === 'homing') {
+			ctx.globalAlpha=0.25; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(sx,sy,wid*2.4,0,6.283); ctx.fill();
+			ctx.globalAlpha=1; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(sx,sy,wid*0.95,0,6.283); ctx.fill();
+			ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(sx+ux*wid*0.2,sy+uy*wid*0.2,wid*0.4,0,6.283); ctx.fill();
+			ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.globalAlpha=0.75;
+			ctx.beginPath(); ctx.arc(sx,sy,wid*1.75,G.time*9,G.time*9+2.3); ctx.stroke();
+		} else if (shape === 'spread') {
+			ctx.globalAlpha=1; ctx.fillStyle=col; ctx.beginPath();
+			ctx.moveTo(sx+ux*len*0.75,sy+uy*len*0.75);
+			ctx.lineTo(sx-ux*len*0.25+nx*wid*1.1,sy-uy*len*0.25+ny*wid*1.1);
+			ctx.lineTo(sx-ux*len*0.25-nx*wid*1.1,sy-uy*len*0.25-ny*wid*1.1);
+			ctx.closePath(); ctx.fill();
+			ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(sx+ux*len*0.2,sy+uy*len*0.2,wid*0.35,0,6.283); ctx.fill();
+		} else if (shape === 'pierce') {
+			ctx.globalAlpha=0.28; ctx.strokeStyle=col; ctx.lineWidth=wid*1.4;
+			ctx.beginPath(); ctx.moveTo(sx-ux*len*1.9,sy-uy*len*1.9); ctx.lineTo(sx-ux*len*0.5,sy-uy*len*0.5); ctx.stroke();
+			ctx.globalAlpha=1; ctx.fillStyle=col; ctx.beginPath();
+			ctx.moveTo(sx+ux*len*1.15,sy+uy*len*1.15);
+			ctx.lineTo(sx-ux*len*0.3+nx*wid*0.9,sy-uy*len*0.3+ny*wid*0.9);
+			ctx.lineTo(sx-ux*len*0.3-nx*wid*0.9,sy-uy*len*0.3-ny*wid*0.9);
+			ctx.closePath(); ctx.fill();
+			ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(sx+ux*len*0.4,sy+uy*len*0.4,wid*0.4,0,6.283); ctx.fill();
+		} else if (shape === 'boom') {
+			const pulse=1+Math.sin(G.time*20+(pr.seed||0))*0.18;
+			ctx.globalAlpha=0.3; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(sx,sy,wid*2.6*pulse,0,6.283); ctx.fill();
+			ctx.globalAlpha=1;
+			const g=ctx.createRadialGradient(sx,sy,0,sx,sy,wid*1.35);
+			g.addColorStop(0,'#fff'); g.addColorStop(0.5,col); g.addColorStop(1,'rgba(0,0,0,0)');
+			ctx.fillStyle=g; ctx.beginPath(); ctx.arc(sx,sy,wid*1.35,0,6.283); ctx.fill();
+			ctx.strokeStyle='#fff3c4'; ctx.lineWidth=1.2; ctx.globalAlpha=0.8;
+			for(let k=0;k<5;k++){ const a=G.time*6+k*1.256; ctx.beginPath(); ctx.moveTo(sx+Math.cos(a)*wid*1.3,sy+Math.sin(a)*wid*1.3); ctx.lineTo(sx+Math.cos(a)*wid*1.9,sy+Math.sin(a)*wid*1.9); ctx.stroke(); }
+		}
+		ctx.restore();
+	}
+	// 角色手持武器按武器形态画不同外形
+	function drawWeaponForm(g, accent, rec, p){
+		const wf = (typeof FORM_RT!=='undefined' && FORM_RT.weapon) ? FORM_RT.weapon : 'ranged';
+		const wt = p ? (p.walkTime||0) : 0;
+		g.fillStyle = accent; g.fillRect(2, -3, 8, 6);
+		if (wf === 'melee') {
+			g.fillStyle='#2c3e66'; g.fillRect(4-rec,-4,9,8);
+			const grd=g.createLinearGradient(13-rec,0,42-rec,0);
+			grd.addColorStop(0,'#e8f4ff'); grd.addColorStop(0.5,'#7ce7ff'); grd.addColorStop(1,'#2c6b9e');
+			g.fillStyle=grd; g.beginPath();
+			g.moveTo(42-rec,0); g.lineTo(15-rec,-5); g.lineTo(13-rec,-3); g.lineTo(13-rec,3); g.lineTo(15-rec,5); g.closePath(); g.fill();
+			g.strokeStyle='#fff'; g.lineWidth=1; g.beginPath(); g.moveTo(40-rec,0); g.lineTo(16-rec,-3.4); g.stroke();
+		} else if (wf === 'summon') {
+			g.fillStyle='#6b4a2c'; g.fillRect(8-rec,-2,28,4);
+			g.fillStyle=accent; g.shadowBlur=14; g.shadowColor=accent;
+			g.beginPath(); g.arc(38-rec,0,7,0,6.283); g.fill(); g.shadowBlur=0;
+			g.fillStyle='#fff'; g.beginPath(); g.arc(36-rec,-2,2.4,0,6.283); g.fill();
+			g.strokeStyle=accent; g.lineWidth=1.4; g.globalAlpha=0.6;
+			g.beginPath(); g.arc(38-rec,0,11+Math.sin(wt*3)*2,0,6.283); g.stroke(); g.globalAlpha=1;
+		} else if (wf === 'aura') {
+			g.fillStyle='#2c3e66'; g.fillRect(6-rec,-3,14,6);
+			g.strokeStyle=accent; g.lineWidth=2.4; g.shadowBlur=12; g.shadowColor=accent;
+			g.beginPath(); g.arc(30-rec,0,10,0,6.283); g.stroke(); g.shadowBlur=0;
+			g.strokeStyle='#fff'; g.lineWidth=1.2; g.beginPath(); g.arc(30-rec,0,10,wt*2,wt*2+1.8); g.stroke();
+			g.fillStyle=accent; g.beginPath(); g.arc(30-rec,0,3,0,6.283); g.fill();
+		} else if (wf === 'trap') {
+			g.fillStyle='#2c3e66'; g.fillRect(4-rec,-6,20,12);
+			g.fillStyle=accent; g.fillRect(20-rec,-4,6,8);
+			g.strokeStyle='#ffd166'; g.lineWidth=2;
+			for(let k=-1;k<=1;k++){ g.beginPath(); g.moveTo(26-rec,k*3); g.lineTo(36-rec,k*6); g.stroke(); }
+		} else {
+			g.fillStyle='#2c3e66'; g.fillRect(4-rec,-4,22,8);
+			g.fillStyle=accent; g.fillRect(20-rec,-2.5,10,5);
+		}
+		if (p && p.recoil>0.55){ g.fillStyle='rgba(220,225,240,0.22)'; for(let i=0;i<3;i++){ const d=34+rec+i*5; g.beginPath(); g.arc(d,(i-1)*3,4-i,0,6.283); g.fill(); } }
+		if (p && p.recoil>0.35){ g.fillStyle='#ffffff'; g.beginPath(); g.arc(32-rec,0,6*p.recoil,0,6.283); g.fill(); g.fillStyle=accent; g.beginPath(); g.arc(32-rec,0,10*p.recoil,0,6.283); g.globalAlpha=0.4; g.fill(); g.globalAlpha=1; }
+	}
+
 	// ===================== 技能来源：只由老虎机产出（无三选一） =====================
 	function skillIcon(tag){
 		const t = tag || '';
@@ -11167,8 +11322,9 @@
 		updateReelDOM(); updateAllUI();
 	}
 
-	// ===================== v29：新手引导（首局三步） =====================
-	const TUT_KEY = 'xl_tut_v1';
+	// ===================== v50.27：滞后触发式引导（做中学，非前置讲课） =====================
+	// 铁律：不拦操作、不堵屏幕、≤3字、纯视觉符号、几秒自动消失、可无视、只给线索不灌输规则。
+	const TUT_KEY = 'xl_tut_v2';
 	function tutFinished(){ try { return localStorage.getItem(TUT_KEY) === '1'; } catch (e) { return true; } }
 	function tutSay(html){
 		const el = document.getElementById('guideTip');
@@ -11177,46 +11333,55 @@
 		el.classList.add('on');
 	}
 	function tutHide(){ const el = document.getElementById('guideTip'); if (el) el.classList.remove('on'); }
-	function tutMarkDone(){
-		G.tut = G.tut || {}; G.tut.step = 9;
-		tutHide();
-		try { localStorage.setItem(TUT_KEY, '1'); } catch (e) {}
-	}
-	function tutGlow(sel, on){
-		const el = sel ? document.querySelector(sel) : null;
-		if (el) el.classList.toggle('tut-glow', !!on);
-	}
+	function tutGlow(sel, on){ const el = sel ? document.querySelector(sel) : null; if (el) el.classList.toggle('tut-glow', !!on); }
 	function tutClearGlow(){ tutGlow('#mmLever', false); tutGlow('.hs-item.primary', false); }
+	// 场景触发：每个线索独立计时，只在该场景首次出现且玩家疑似卡壳时短暂点亮；完成动作即永久消解该线索。
+	// clues: sortie(主城出征) / move(走位) / lever(拉杆)。做完全部→记住，之后新局不再提示。
 	function tutTick(dt){
-		if (!G.started || G.gameOver) { tutHide(); tutClearGlow(); return; }
-		if (!G.tut) G.tut = { step: tutFinished() ? 9 : 0, moved: 0, t: 0 };
-		const T = G.tut;
-		if (T.step >= 9) { tutHide(); tutClearGlow(); return; }
-		T.t += dt;
-		const p = G.player; if (!p) return;
-		if (T.step === 0) {
-			// 第一步：主城里点黄色「出征」按钮进战斗
-			if (HUB.on) {
-				tutSay('<span class="gt-ico">👇</span><span class="gt-act">点出征</span>');
-				tutGlow('.hs-item.primary', true);
-			} else {
-				tutClearGlow(); T.step = 1; T.t = 0; playSfx('skill');
-			}
-		} else if (T.step === 1) {
-			T.moved = Math.max(T.moved, Math.hypot(p.x - (T.x0 == null ? (T.x0 = p.x) : T.x0), p.y - (T.y0 == null ? (T.y0 = p.y) : T.y0)));
-			tutSay('<span class="gt-ico">👆</span><span class="gt-act">拖动走位</span>');
-			if (T.moved > 80) { T.step = 2; T.t = 0; tutGlow('#mmLever', true); playSfx('skill'); }
-		} else if (T.step === 2) {
-			tutSay('<span class="gt-ico">👇</span><span class="gt-act">拉一下</span>');
-			if ((G.spins || 0) > 0 || T.t > 14) { tutClearGlow(); tutMarkDone(); playSfx('skill'); }
+		if (!G.started || G.gameOver || tutFinished()) { tutHide(); tutClearGlow(); return; }
+		if (!G.tut) G.tut = { done:{}, shown:{}, t:0, moved:0 };
+		const T = G.tut, p = G.player; if (!p) return;
+		const HINT_MS = 3200;   // 每条线索最多亮 3.2 秒
+		const COOL = 22;        // 同一线索两次触发间隔（秒），避免骚扰
+		const now = G.time || 0;
+		function light(key, html, sel){
+			if (T.done[key]) return;
+			if (T.shown[key] && now - T.shown[key] < COOL) return;
+			T.shown[key] = now;
+			tutSay(html); if (sel) tutGlow(sel, true);
+			G._tutHideAt = now + HINT_MS / 1000;
+			G._tutHoldKey = key;
 		}
-		const elT = document.getElementById('guideTip');
-		if (elT && G._tutHtml) {
-			// 主城不隐藏引导；战斗中敌人贴近才收起；单步超 12 秒也收起防卡
-			const danger = !HUB.on && (G.enemies || []).some(e => !e._dead && e.hp > 0 && dist2(e.x, e.y, p.x, p.y) < 170 * 170);
-			const stale = T.t > 12;
-			elT.classList.toggle('on', !stale && !danger);
-			if (stale) { G._tutHtml = null; tutClearGlow(); }
+		function solved(key, sel){ if (!T.done[key]) { T.done[key] = 1; playSfx('skill'); } tutGlow(sel, false); if (G._tutHoldKey === key) { tutHide(); G._tutHoldKey = null; } }
+		// 线索1：滞留在主城超过 3.5 秒还没出征 → 才提示"出征"
+		if (HUB.on) {
+			if ((now - (T.hubAt||(T.hubAt=now))) > 3.5) light('sortie','<span class="gt-ico">👇</span><span class="gt-act">出征</span>','.hs-item.primary');
+			else { tutHide(); tutClearGlow(); }
+			if (T.hubAt && !HUB.on) { solved('sortie','.hs-item.primary'); T.hubAt = 0; }
+			return;
+		} else { if (T.hubAt) { solved('sortie','.hs-item.primary'); T.hubAt = 0; } }
+		// 危险临近：敌人贴脸，立刻收起所有引导，绝不遮挡战斗
+		const danger = (G.enemies||[]).some(e => !e._dead && e.hp>0 && dist2(e.x,e.y,p.x,p.y) < 150*150);
+		if (danger) { tutHide(); tutClearGlow(); return; }
+		// 线索2：进战斗后一直没走动 → 提示"走位"
+		if (!T.done.move) {
+			T.moved = Math.max(T.moved, Math.hypot(p.x-(T.x0==null?(T.x0=p.x):T.x0), p.y-(T.y0==null?(T.y0=p.y):T.y0)));
+			if (T.moved > 70) { solved('move',null); }
+			else if (now > 4) light('move','<span class="gt-ico">👆</span><span class="gt-act">走位</span>',null);
+		}
+		// 线索3：会走位了但一直没拉杆 → 提示"拉杆"
+		if (T.done.move && !T.done.lever) {
+			if ((G.spins||0) > 0) solved('lever','#mmLever');
+			else light('lever','<span class="gt-ico">👇</span><span class="gt-act">拉杆</span>','#mmLever');
+		}
+		// 到点自动消失（可无视继续玩）
+		if (G._tutHideAt && now >= G._tutHideAt) {
+			tutHide(); tutClearGlow(); G._tutHideAt = 0; G._tutHoldKey = null;
+		}
+		// 三条线索都完成 → 记住，以后新局零引导
+		if (T.done.sortie && T.done.move && T.done.lever) {
+			try { localStorage.setItem(TUT_KEY, '1'); } catch(e){}
+			tutHide(); tutClearGlow();
 		}
 	}
 	// ===================== v29：星轮委托（阶段性目标，60 秒一轮） =====================
@@ -11940,6 +12105,8 @@
 						if (pr.c_blackhole || pr.c_arc || pr.c_retrigger || pr.c_overkill) coreOnHit(pr, e, pr.damage);
 						pr.pierce--;
 						spawnParticles(pr.x, pr.y, pr.color, 4);
+						// v50.27：命中瞬间的形态化打击反馈（视觉>数值）
+						try { bulletHitFX(pr, e); } catch(eFX) {}
 						if (pr.explode) explodeArea(pr.x, pr.y, 56, pr.damage * 0.36, '#ff8a4c');
 						if (pr.shockwave) explodeArea(pr.x, pr.y, 70, pr.damage * 0.25, '#7ce7ff');
 						if (pr.spark) {
@@ -12535,19 +12702,11 @@
 				<div class="ov-cell"><div class="ov-k">旋转</div><div class="ov-v">${G.spins}</div></div>
 				<div class="ov-cell"><div class="ov-k">JACKPOT</div><div class="ov-v">${G.jackpots || 0}</div></div>
 			</div>
-			<div class="ov-sec" style="color:#ffd166">🏔 星轮 ${tier} 重 · 试炼 ${cleared}/${TRIAL_LEN} 幕通过 · ${bossTxt}</div>
-			<div class="ov-sec">契约 ${ct ? ct.ic + ' ' + ct.name : '无'} &nbsp;·&nbsp; 庄家遗物 ${(G.relics || []).length} 件 · 擦弹 ${G.graze || 0} · 最高连杀 x${G.chainBest || 0}</div>
-			<div class="ov-chips">${relicChips || '<span class="ov-chip">未获得遗物</span>'}</div>
-			<div class="ov-sec">本局 Build · ${Object.keys(G.skillCounts).length} 种 &nbsp;<span style="opacity:.55">图鉴 ${codexSet.size}/108</span></div>
+			<div class="ov-sec" style="color:#ffd166">🏔 星轮 ${tier} 重 · ${bossTxt}</div>
 			<div class="ov-chips">${chips || '<span class="ov-chip">本局没捡到技能</span>'}</div>
 			<div class="ov-bank">💰 总资产 <b>${Math.max(0, SAVE.gold | 0)}</b> · 本局净赚 ${banked >= 0 ? "+" : ""}${banked} 金</div>
-			<div class="ov-sec">元进度：图鉴传承 +${G.codexReroll || 0} 重掷 &nbsp;·&nbsp; 下一档 ${codexSet.size < 36 ? '36' : (codexSet.size < 72 ? '72' : (codexSet.size < 108 ? '108' : '已满'))} 格解锁更多</div>
-			<div class="ov-sec">老虎机强化 ×${(G.slotBuffs || []).length} &nbsp;<span style="opacity:.55">本体属性才是本局成长</span></div>
-			<div class="ov-chips">${(G.slotBuffs || []).slice(-8).map(b => `<span class="ov-chip">${b.ic} ${b.name}${b.tier === 2 ? ' ★' : ''}</span>`).join('') || '<span class="ov-chip">这局没拉满过一杆</span>'}</div>
-			<div class="ov-sec" style="color:#ffe9a8">${nextAchHint()} &nbsp;<span style="opacity:.55">永久金币 +${achCount() * 2}%</span></div>
 			<div class="ov-sec" id="ovScoreLine" style="color:#ffd166">🏆 本局评分 ${runScore()} 分 · 正在上传云端榜…</div>
-			<div class="ov-cause">${victory ? '终幕庄家「' + (G.lastBossName || '星轮之主') + '」已被讨伐' : '死因：被【' + G.lastHitBy + '】击杀'}</div>
-			<div class="ov-sec" style="text-align:center;margin-top:8px">${nearMiss}</div>`;
+			<div class="ov-cause">${victory ? '终幕庄家已讨伐' : '死因：' + G.lastHitBy}</div>`;
 	}
 	function triggerGameOver() {
 		if (G.gameOver) return;
@@ -12705,31 +12864,11 @@
 		ctx.quadraticCurveTo(p.x - flip * 22, p.y - 18 + Math.sin(t * 9) * 5, p.x - flip * 28, p.y - 10);
 		ctx.stroke();
 
-		// 持枪手臂 + 武器
+		// v50.27：持械手臂 + 武器按形态画不同外形
 		ctx.save();
 		ctx.translate(p.x, p.y - 3);
 		ctx.rotate(p.aimAngle);
-		const rec = p.recoil * 4;
-		// 枪身
-		ctx.fillStyle = '#2c3e66';
-		ctx.fillRect(4 - rec, -4, 22, 8);
-		ctx.fillStyle = accent;
-		ctx.fillRect(20 - rec, -2.5, 10, 5);
-		// 枪口烟
-		if (p.recoil > 0.55) {
-			ctx.fillStyle = 'rgba(220,225,240,0.22)';
-			for (let i = 0; i < 3; i++) {
-				const d = 34 + rec + i * 5;
-				ctx.beginPath(); ctx.arc(d, (i - 1) * 3, 4 - i, 0, Math.PI * 2); ctx.fill();
-			}
-		}
-		// 枪口闪光
-		if (p.recoil > 0.35) {
-			ctx.fillStyle = '#ffffff';
-			ctx.beginPath(); ctx.arc(32 - rec, 0, 6 * p.recoil, 0, Math.PI * 2); ctx.fill();
-			ctx.fillStyle = accent;
-			ctx.beginPath(); ctx.arc(32 - rec, 0, 10 * p.recoil, 0, Math.PI * 2); ctx.globalAlpha = 0.4; ctx.fill(); ctx.globalAlpha = 1;
-		}
+		drawWeaponForm(ctx, accent, p.recoil * 4, p);
 		ctx.restore();
 
 		// 终极光环
@@ -13915,6 +14054,8 @@
 			const ux = pr.vx / sp, uy = pr.vy / sp;                 // 朝向 = 速度方向
 			const len = Math.max(12, pr.radius * 3.0);              // 长宽比 ≥ 3:1
 			const wid = Math.max(2.4, pr.radius * 1.05);
+			// v50.27：5 种子弹形态分别画，一眼看出当前子弹形态
+			if (pr.vshape && pr.vshape !== 'normal' && pr.vshape !== 'boomerang' && pr.vshape !== 'blackhole' && pr.vshape !== 'arc') { drawShapeBullet(pr, sx, sy, ux, uy, len, wid); continue; }
 			ctx.strokeStyle = pr.color;
 			ctx.globalAlpha = 0.16; ctx.lineWidth = wid * 1.7;       // 拖尾远端（几乎散尽）
 			ctx.beginPath(); ctx.moveTo(sx - ux * len * 2.2, sy - uy * len * 2.2); ctx.lineTo(sx - ux * len * 0.95, sy - uy * len * 0.95); ctx.stroke();
@@ -14891,6 +15032,9 @@
 		window.closeVault = close;
 		// 供原生返回键调用：关掉当前最上层面板，返回 true 表示已消费按键
 		window.__closeOverlay = () => {
+			// v50.27：更新日志面板
+			const lm = document.getElementById('logMask');
+			if (lm && lm.classList.contains('on')) { window.closeUpdateLog && window.closeUpdateLog(); return true; }
 			// v50.23：装备面板最优先关闭（面板逻辑 IIFE 早于此处定义，故在此兜底）
 			const em = document.getElementById('equipModal');
 			if (em && !em.classList.contains('hidden')) { window.closeEquip && window.closeEquip(); return true; }
@@ -15018,10 +15162,17 @@
 	} catch (e) {}
 })();
 </script>
+
+<div id="logMask"><div class="log-box">
+	<div class="log-h">更新日志</div>
+	<div class="log-sub">每次改了什么 · 一眼扫完</div>
+	<div id="logList"></div>
+	<button class="log-close" id="logClose">返回</button>
+</div></div>
 <div id="updMask"><div class="upd-box">
 	<div class="upd-badge" style="font-family:'ZCOOL KuaiLe',sans-serif;color:#ffd166">✦ 新 ✦</div>
 	<div class="upd-h">发现新版本</div>
-	<div class="upd-ver" id="updVer">v50.26</div>
+	<div class="upd-ver" id="updVer">v50.27</div>
 	<div class="upd-note" id="updNote"></div>
 	<div class="upd-btns">
 		<button class="upd-go" id="updGo">立即更新</button>
