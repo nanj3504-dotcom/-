@@ -1154,6 +1154,23 @@
 	.perf-seg b.on { color: #1a1030; background: linear-gradient(180deg, #ffe6a6, #ffc94d);
 		box-shadow: 0 3px 0 #b07a10, 0 5px 12px rgba(255,190,60,0.3); }
 	.perf-tip { margin: 8px 0 12px; font-size: 10.5px; line-height: 1.5; color: #7c77a6; text-align: center; }
+	/* v50.26 更新提示：暗黑主题弹窗 */
+	#updMask{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;
+		background:rgba(6,4,16,.82);padding:22px;backdrop-filter:blur(3px)}
+	#updMask.on{display:flex}
+	.upd-box{width:min(90vw,360px);padding:22px 20px 18px;border-radius:20px;text-align:center;
+		background:linear-gradient(180deg,#2a2050,#140d28);border:2px solid rgba(255,209,102,.55);
+		box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 34px rgba(192,140,255,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+	.upd-badge{font-size:34px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 0 12px rgba(255,209,102,.6))}
+	.upd-h{font-family:'ZCOOL KuaiLe',sans-serif;font-size:21px;color:#ffd166;letter-spacing:1px;margin-bottom:4px}
+	.upd-ver{display:inline-block;font-size:12px;font-weight:900;color:#1a1030;background:linear-gradient(180deg,#ffe6a6,#ffc94d);
+		padding:3px 12px;border-radius:99px;margin:6px 0 12px;box-shadow:0 2px 0 #b07a10}
+	.upd-note{font-size:12px;color:#c9c4ee;line-height:1.6;margin-bottom:16px}
+	.upd-btns{display:flex;flex-direction:column;gap:9px}
+	.upd-go,.upd-later{width:100%;padding:11px;border-radius:12px;font-family:'ZCOOL KuaiLe',sans-serif;font-weight:900;font-size:15px;cursor:pointer;border:2px solid #241a3f}
+	.upd-go{color:#3b2200;background:linear-gradient(180deg,#ffe9a8,#f0a93c);box-shadow:0 3px 0 #a35b16}
+	.upd-later{color:#c9c4ee;background:linear-gradient(180deg,rgba(62,46,96,.96),rgba(36,24,60,.96));border-color:rgba(192,140,255,.36);font-size:13px}
+	.upd-go:active,.upd-later:active{transform:translateY(2px)}
 	.perf-ok { width: 100%; padding: 10px; border-radius: 12px; border: 2px solid #241a3f; font-size: 14px; font-weight: 900;
 		color: #10301f; background: linear-gradient(180deg, #7ff0c8, #2fd39c); box-shadow: 0 4px 0 #12795a; }
 	.perf-ok:active { transform: translateY(2px); box-shadow: 0 2px 0 #12795a; }
@@ -1651,7 +1668,7 @@
 		</div>
 	</div>
 	<div class="mm-help" id="mmHelp"><button class="mm-btn sub close" id="mmHelpClose">返回</button></div>
-	<div class="mm-ver">v50.25 · 上手零文字</div>
+	<div class="mm-ver">v50.26 · 更新提示焕新</div>
 </div>
 <!-- ===== v50.20：总资产入口（金币库 + 永久金库 合二为一） ===== -->
 <button id="vaultFab" aria-label="总资产"><span style="font-size:18px">💰</span><span>总资产</span></button>
@@ -2550,7 +2567,7 @@
 	const PERF = { sfx: 1, music: 1, fx: 2, part: 2, motion: 2, orient: 0 };   // orient: 0=自动 1=竖屏 2=横屏
 	const RUN_ZOOM = 0.80;                 // v50.03：战斗中常驻视野（<1 = 看得更宽）；主城用 0.72
 	// 版本号规则（2026-12-20 起）：主版本锁在 v50，之后每次升级只进小数位 —— v50.01 → v50.02 → v50.03…
-	const APP_VER = 'v50.25';
+	const APP_VER = 'v50.26';
 	(function loadPerf() {
 		let saved = false;
 		try {
@@ -8163,6 +8180,49 @@
 		})();
 		window.__perfOpen = open; window.__perfClose = close;
 	})();
+
+
+	// ===== v50.26：游戏内暗黑主题更新弹窗（Java 通过 __showUpdate 调用） =====
+	function initUpdateDialog(){
+		const mask=document.getElementById('updMask');
+		if(!mask) return;
+		const verEl=document.getElementById('updVer'), noteEl=document.getElementById('updNote');
+		const goBtn=document.getElementById('updGo'), laterBtn=document.getElementById('updLater');
+		let ctx=null;
+		function close(){ mask.classList.remove('on'); if(G&&G.started&&!G.gameOver) G.pausedByModal=false; }
+		window.__showUpdate=function(info){
+			try{
+				const d=(typeof info==='string')?JSON.parse(info):(info||{});
+				ctx=d;
+				if(verEl) verEl.textContent=d.ver||'新版本';
+				if(noteEl){ noteEl.textContent=(d.note&&d.note.length)?d.note:'全新内容，点「立即更新」即可体验'; }
+				mask.classList.add('on'); if(G&&G.started&&!G.gameOver) G.pausedByModal=true;
+				try{ ensureAudio&&ensureAudio(); }catch(e){}
+			}catch(e){}
+		};
+		window.__updateFail=function(msg){
+			try{ showToast('更新失败：'+(msg||'请稍后再试')); }catch(e){}
+			close();
+		};
+		goBtn.addEventListener('click',function(){
+			const sh=window.AndroidShell;
+			if(sh&&sh.applyUpdate&&ctx){ try{ sh.applyUpdate(ctx.url||'',ctx.md5||'',ctx.ver||''); }catch(e){} }
+			close();
+		});
+		laterBtn.addEventListener('click',function(){
+			const sh=window.AndroidShell;
+			if(sh&&sh.skipUpdate&&ctx){ try{ sh.skipUpdate(ctx.ver||''); }catch(e){} }
+			close();
+		});
+		// 纳入返回键管理
+		const prev=window.__closeOverlay;
+		window.__closeOverlay=function(){
+			if(mask.classList.contains('on')){ close(); return true; }
+			return prev?prev.apply(this,arguments):false;
+		};
+	}
+	if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initUpdateDialog);
+	else initUpdateDialog();
 
 	// 加载即结算挂机收益；有收益就飘一句提示
 	(function bootShelter(){
@@ -14958,5 +15018,15 @@
 	} catch (e) {}
 })();
 </script>
+<div id="updMask"><div class="upd-box">
+	<div class="upd-badge" style="font-family:'ZCOOL KuaiLe',sans-serif;color:#ffd166">✦ 新 ✦</div>
+	<div class="upd-h">发现新版本</div>
+	<div class="upd-ver" id="updVer">v50.26</div>
+	<div class="upd-note" id="updNote"></div>
+	<div class="upd-btns">
+		<button class="upd-go" id="updGo">立即更新</button>
+		<button class="upd-later" id="updLater">继续玩（下次再说）</button>
+	</div>
+</div></div>
 </body>
 </html>
