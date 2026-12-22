@@ -148,6 +148,19 @@
 	}
 	#toast.show { opacity: 1; transform: translate(-50%,0); }
 
+	/* AI 暗黑低语：场景触发、≤10字、可无视、自动消失 */
+	#whisper {
+		position: absolute; left: 50%; bottom: 20%; transform: translate(-50%,10px);
+		padding: 5px 16px; border-radius: 999px;
+		background: linear-gradient(90deg, rgba(20,12,40,0) 0%, rgba(28,16,56,0.88) 18%, rgba(28,16,56,0.88) 82%, rgba(20,12,40,0) 100%);
+		color: #e9d8ff; font-size: 12px; font-weight: 700; letter-spacing: 2px;
+		text-shadow: 0 0 12px rgba(190,140,255,.75);
+		pointer-events: none; z-index: 39; opacity: 0; white-space: nowrap;
+		transition: opacity .5s ease, transform .5s ease;
+	}
+	#whisper.show { opacity: .92; transform: translate(-50%,0); }
+	#whisper::before { content: '✦'; color: #ffd166; margin-right: 8px; font-size: 10px; }
+
 	/* 虚拟摇杆 */
 	.joystick-zone {
 		position: absolute; left: 16px; bottom: 16px;
@@ -1682,7 +1695,7 @@
 		</div>
 	</div>
 	<div class="mm-help" id="mmHelp"><button class="mm-btn sub close" id="mmHelpClose">返回</button></div>
-	<div class="mm-ver">v50.27 · 视觉与引导升级</div>
+	<div class="mm-ver">v50.28 · AI 暗黑低语</div>
 </div>
 <!-- ===== v50.20：总资产入口（金币库 + 永久金库 合二为一） ===== -->
 <button id="vaultFab" aria-label="总资产"><span style="font-size:18px">💰</span><span>总资产</span></button>
@@ -1745,6 +1758,7 @@
 	<div id="comboBanner"><div class="cb-id">COMBO</div><div class="cb-name">星刃风暴</div></div>
 	<div id="achBanner"><div class="ach-top">ACHIEVEMENT UNLOCKED</div><div class="ach-main"><span class="ach-name">深渊庄家</span><span class="ach-tail"> 已肃清</span></div></div>
 	<div id="toast"></div>
+	<div id="whisper"></div>
 
 	<div id="perfMask" class="perf-mask">
 		<div class="perf-box">
@@ -2270,6 +2284,7 @@
 	// 三连专属：白闪 + 强震 + 定格 + 三重像素爆 + 爆炸音
 	function triggerJackpot(sym){
 		const p = G.player; if (!p) return;
+		try { window.fireWhisper && window.fireWhisper('jackpot'); } catch(e){}
 		const _msJ = motionScale();
 		if (_msJ > 0) G.hitStop = Math.max(G.hitStop || 0, _msJ < 1 ? 0.07 : 0.14);   // v34.5：受动态强度控制
 		addShake(26); vibrate(140);
@@ -2582,7 +2597,7 @@
 	const PERF = { sfx: 1, music: 1, fx: 2, part: 2, motion: 2, orient: 0 };   // orient: 0=自动 1=竖屏 2=横屏
 	const RUN_ZOOM = 0.80;                 // v50.03：战斗中常驻视野（<1 = 看得更宽）；主城用 0.72
 	// 版本号规则（2026-12-20 起）：主版本锁在 v50，之后每次升级只进小数位 —— v50.01 → v50.02 → v50.03…
-	const APP_VER = 'v50.27';
+	const APP_VER = 'v50.28';
 	(function loadPerf() {
 		let saved = false;
 		try {
@@ -3109,6 +3124,7 @@
 			EQUIP[slot] = item; saveEquip(); modsDirty();
 			showToast('⚔ 爆出' + (old?'更强':'新') + EQUIP_SLOT_NAME[slot] + '：' + equipLabel(item));
 			try { bubbleTip('装备升级 · 永久保留', equipLabel(item), rarityOf(item.rar).color); } catch(e){}
+			if (item.rar >= 4) { try { window.fireWhisper && window.fireWhisper('epic'); } catch(e){} }
 		} else {
 			showToast('爆出' + EQUIP_SLOT_NAME[slot] + '（不如现有，已丢弃）');
 		}
@@ -3259,6 +3275,41 @@
 	window.addEventListener('unhandledrejection', ev => Inspector.fire({id:'promise-error',name:'未处理 Promise',level:'error'}, String(ev.reason||''), ev.reason));
 
 	function showToast(t){ toastEl.textContent=t; toastEl.classList.add('show'); G.toastTimer=1.3; }   // v24：更短，别糊一屏字
+
+	// ===== AI 暗黑低语：场景触发 · 纯视觉 · 短句 · 可无视 · 自动消失 · 断网降级 =====
+	// 本地兜底文案池：AI 超时/断网/无 key 时立刻显示，玩家全程无感。
+	(function(){
+		const el = document.getElementById('whisper');
+		const LOCAL = {
+			epic:    ['命运已改','神兵认主','此物归你','天意偏宠'],
+			mercy:   ['谷底有风','命数未绝','再来一局','否极泰来'],
+			boss:    ['庄家已倒','王座易主','你赢了它','轮盘失色'],
+			near:    ['一线生机','死里逃生','尚存一息','命悬未断'],
+			jackpot: ['轮盘垂青','天降横财','赌运加身','满盘皆金']
+		};
+		let lastAt = 0, timer = null, curScene = '';
+		function paint(t){
+			if (!el || !t) return;
+			el.textContent = t;
+			el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+			clearTimeout(timer);
+			timer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+		}
+		// Java 层 AI 生成成功后回调，覆盖本地兜底（只接受短句）
+		window.__aiWhisperText = function(t){ if (curScene && t) paint(String(t).slice(0, 10)); };
+		window.fireWhisper = function(scene){
+			if (!el) return;
+			try { if (!G.started) return; } catch(e){}   // 允许通关/结算界面飘低语（纯装饰、可无视）
+			const now = Date.now();
+			if (now - lastAt < 6000) return;   // 节流：同一时段只飘一句，不刷屏
+			lastAt = now; curScene = scene;
+			const pool = LOCAL[scene] || LOCAL.boss;
+			paint(pool[Math.floor(Math.random()*pool.length)]);   // 先本地兜底，立刻可见
+			const sh = window.AndroidShell;
+			if (sh && sh.aiWhisper) { try { sh.aiWhisper(scene, '__aiWhisperText'); } catch(e){} }
+		};
+	})();
+
 	// v17：Boss 击杀成就横幅
 	function showAchievement(name, tail) {
 		const el = document.getElementById('achBanner');
@@ -4917,6 +4968,8 @@
 		if (charIdx != null) G.charIndex = charIdx;
 		G.character = CHARACTERS[G.charIndex];
 		G.started = true; G.gameOver = false; G.lastHitBy = '未知';
+		// AI 低语：连败救济生效时，开局飘一句命运低语（滞后触发，避开开局动画）
+		if ((SAVE.failStreak|0) >= 3) { setTimeout(function(){ try { window.fireWhisper && window.fireWhisper('mercy'); } catch(e){} }, 900); }
 		// v32：试炼 / 阶位 / 遗物 / 契约（必须放在任何 getMods() 之前）
 		G.ladder = clamp(SAVE.tierPick | 0, 0, Math.max(0, SAVE.ladderMax | 0));
 		G.cfg = ladderCfg(G.ladder);
@@ -8201,6 +8254,7 @@
 	// ===== v50.27：更新日志（缩句 + 日期，快节奏一眼扫完）=====
 	function initUpdateLog(){
 		const LOGS = [
+			{ v:'v50.28', d:'12-22', lines:['AI 暗黑低语·爆神装/斩庄家/翻盘时飘一句','短句可无视·几秒消失·断网自动降级'] },
 			{ v:'v50.27', d:'12-21', lines:['引导改「卡壳才提示」·≤3字·几秒消失','武器按形态变形·子弹5形态各画各的','命中加形态打击特效·爆裂反馈','结算砍术语墙·只留看得懂的','新增更新日志·每次改动有据可查'] },
 			{ v:'v50.26', d:'12-21', lines:['更新提示改游戏主题弹窗·启动自动查版本','立即更新 / 继续玩 两段式'] },
 			{ v:'v50.25', d:'12-21', lines:['删说明页·开打大按钮·做中学三步引导'] },
@@ -10194,6 +10248,7 @@
 			G.timeFreeze = 0;
 			bassDrop(0.36); addShake(8); addZoom(1.1); vibrate(120);
 			spawnParticles(e.x, e.y, '#ffffff', 24);
+			setTimeout(function(){ try { window.fireWhisper && window.fireWhisper('boss'); } catch(err){} }, 2100);  // AI 低语：击破 CG 后
 			return;
 		}
 		finalizeKill(e);
@@ -12745,6 +12800,8 @@
 		let unlocked = false;
 		if (tier >= max && max < LADDER_MAX) { SAVE.ladderMax = max + 1; SAVE.tierPick = max + 1; unlocked = true; }
 		SAVE.wins = (SAVE.wins | 0) + 1; try { noteVictory(); } catch(e){} writeSave(); syncLadderChip();   // v50.23 通关清连败
+		// AI 低语：残血通关 = 濒死反杀，飘一句
+		try { const hpR = p && p.maxHp ? (p.hp||0)/p.maxHp : 1; if (hpR < 0.3) setTimeout(function(){ window.fireWhisper && window.fireWhisper('near'); }, 700); } catch(e){}
 		const ot = document.getElementById('overTitle'); if (ot) { ot.textContent = '🏆 试炼通过 · 星轮 ' + tier + ' 重'; ot.style.color = '#ffd24a'; }
 		const bNow = (G.enemies || []).find(e => e.isBoss && !e.isOutsider); if (bNow) G.lastBossName = bNow.name;
 		overStats.innerHTML = '<div class="ov-sec" style="color:#7bffcf;font-weight:900">' + (unlocked ? '🎉 已解锁 星轮阶位 ' + SAVE.ladderMax + ' 重' : (tier > 0 ? '已通关本重 · 继续挑战更高重' : '')) + '</div>'
