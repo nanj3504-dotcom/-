@@ -1695,7 +1695,7 @@
 		</div>
 	</div>
 	<div class="mm-help" id="mmHelp"><button class="mm-btn sub close" id="mmHelpClose">返回</button></div>
-	<div class="mm-ver">v60.0 · 合规版</div>
+	<div class="mm-ver">v61.0 · 纯净战斗版</div>
 </div>
 <!-- ===== v50.20：总资产入口（金币库 + 永久金库 合二为一） ===== -->
 <button id="vaultFab" aria-label="总资产"><span style="font-size:18px">💰</span><span>总资产</span></button>
@@ -1705,7 +1705,7 @@
 	<div class="asset-hero"><b id="vaultTotal">0</b><i>战斗、试炼场、天赋、锻造 共用这一份资产</i></div>
 	<div class="asset-lines">
 		<div><span>🛡 永久存档</span><b>死亡不清零</b></div>
-		<div><span>⚒ 用途</span><b>天赋 / 锻造 / 抽奖</b></div>
+		<div><span>⚒ 用途</span><b>天赋 / 锻造 / 强化</b></div>
 		<div><span>⏳ 挂机收益</span><b>离线也增长</b></div>
 	</div>
 	<button class="vault-close" id="vaultClose">关闭</button>
@@ -1826,7 +1826,7 @@
 
 	<div id="streakWrap">
 		<div id="streakBar"><div id="streakFill"></div></div>
-		<div id="streakTxt">连击 x0 · 再连 2 次进三连奖池</div>
+		<div id="streakTxt">连击 x0 · 再连 2 次触发三连强化</div>
 	</div>
 
 	<div id="joystickZone" class="joystick-zone"><div id="joystickKnob" class="joystick-knob"></div></div>
@@ -1903,7 +1903,6 @@
 	<button class="hs-item" data-h="equip" aria-label="装备"><i>⚔️</i><span>装备</span><small>爆装继承 · 金币洗练</small></button>
 	<button class="hs-item" data-h="talent" aria-label="天赋"><i>🧬</i><span>天赋</span><small>天赋终端 · 星轮树</small></button>
 	<button class="hs-item" data-h="bag" aria-label="背包"><i>🎒</i><span>背包</span><small>本局构筑总览 · 核心/技能/遗物</small></button>
-	<button class="hs-item" data-h="casino" aria-label="试炼场"><i>✦</i><span>试炼场</span><small>锻造装备 · 星轮抽奖</small></button>
 	<button class="hs-item" data-h="mission" aria-label="委托"><i>📜</i><span>委托</span><small>星轮委托 · 试炼进度</small></button>
 	<button class="hs-item" data-h="codex" aria-label="图鉴"><i>📖</i><span>图鉴</span><small>组合图鉴 · 108 格</small></button>
 	<button class="hs-item" data-h="lb" aria-label="排行"><i>🏆</i><span>排行</span><small>云端排行榜</small></button>
@@ -2019,7 +2018,7 @@
 		thunder: { id:'thunder', glyph:'⚡', name:'雷霆', color:'#ffe45c', weight:18 },
 		heart:   { id:'heart',   glyph:'💖', name:'生命', color:'#ff6ea8', weight:14 },
 		star:    { id:'star',    glyph:'🌟', name:'星辉', color:'#c99bff', weight:14 },
-		seven:   { id:'seven',   glyph:'7️⃣', name:'命运7', color:'#ffd24a', weight:12 }
+		seven:   { id:'seven',   glyph:'✦', name:'星辉', color:'#ffd24a', weight:12 }
 	};
 	const SYMBOL_KEYS = Object.keys(SYMBOLS);
 
@@ -2037,8 +2036,8 @@
 		'heart|heart':'生命洪流',  'heart|star':'心星祝福',    'heart|seven':'命轮逆转',
 		'star|blade':'星刃裂空',   'star|flame':'星火燎原',    'star|thunder':'星雷急坠',
 		'star|heart':'星辉治愈',   'star|star':'星河倾泻',     'star|seven':'星命交汇',
-		'seven|blade':'七刃审判',  'seven|flame':'七焰炼狱',   'seven|thunder':'七雷崩天',
-		'seven|heart':'七命护佑',  'seven|star':'七星连珠',    'seven|seven':'命运转盘'
+		'seven|blade':'辉刃审判',  'seven|flame':'辉焰炼狱',   'seven|thunder':'辉雷崩天',
+		'seven|heart':'辉命护佑',  'seven|star':'星辉连珠',    'seven|seven':'星辉共鸣'
 	};
 	// ===== 组合图鉴 v2：36 组合 × 3 阶 = 108 =====
 	// 旧版按「符号对(有序36) × 连线形态(单线/两连/三连)」编号，但「同符号单线」「异符号三连」
@@ -2414,7 +2413,7 @@
 		S('heart_res','心之共鸣','普通','星轮机·心',3,'心权重 +6，治疗 +15%/层'),
 		S('star_res','星之共鸣','普通','星轮机·星',3,'星权重 +6，金币 +18%/层'),
 		S('seven_res','七之共鸣','普通','星轮机·7',3,'7 权重 +8，陨石伤害 +18%/层'),
-		S('lever_oil','拉杆润滑','普通','星轮机·冷却',3,'旋转冷却 -15%/层'),
+		S('lever_oil','星轮润滑','普通','星轮机·冷却',3,'旋转冷却 -15%/层'),
 		S('spare_gear','备用齿轮','普通','星轮机·重掷',2,'没凑成对子时自动重摇，每层 +1 次'),
 		S('combo_anchor','连击稳住','普通','连击·容错',2,'未成型时连击只减 1 不清零'),
 		S('lucky_chip','幸运筹码','普通','星轮机·权重',3,'高价值符号整体权重 +15%'),
@@ -2461,7 +2460,7 @@
 
 		// ---------- 20 高级 ----------
 		S('element_overload','元素超载','高级','组合·火+雷',2,'火雷同出触发大范围超载爆炸'),
-		S('seven_frenzy','七连狂热','高级','777·爆发',2,'777 触发陨石雨与海量金币'),
+		S('seven_frenzy','星辉狂热','高级','星辉·爆发',2,'星辉共鸣触发陨石雨与海量金币'),
 		S('bullet_storm','弹幕风暴','高级','子弹·质变',2,'每次射击额外发射 4 枚散射弹'),
 		S('pierce_all','贯穿一切','高级','子弹·质变',1,'子弹无限穿透且穿透增伤'),
 		S('explosive_chain','连环爆破','高级','子弹·质变',2,'爆炸会连锁引爆附近敌人'),
@@ -2483,7 +2482,7 @@
 
 		// ---------- 10 特殊 ----------
 		S('glass_cannon','玻璃大炮','特殊','规则·风险',1,'最大生命 -40%，伤害 +80%'),
-		S('infinite_spin','无尽转盘','特殊','规则·星轮机',1,'旋转冷却减半，每次消耗 2 金币'),
+		S('infinite_spin','无尽星轮','特殊','规则·星轮机',1,'旋转冷却减半'),
 		S('vampire_contract','吸血鬼契约','特殊','规则·生存',1,'无自然回复，全部伤害 8% 吸血'),
 		S('chaos_dice','混沌骰子','特殊','规则·随机',1,'每次旋转后获得随机临时增益'),
 		S('fate_gambler','命运猎手','特殊','规则·挑战',1,'旋转后概率刷新终极/重掷'),
@@ -2597,7 +2596,7 @@
 	const PERF = { sfx: 1, music: 1, fx: 2, part: 2, motion: 2, orient: 0 };   // orient: 0=自动 1=竖屏 2=横屏
 	const RUN_ZOOM = 0.80;                 // v50.03：战斗中常驻视野（<1 = 看得更宽）；主城用 0.72
 	// 版本号规则（2026-12-20 起）：主版本锁在 v50，之后每次升级只进小数位 —— v50.01 → v50.02 → v50.03…
-	const APP_VER = 'v60.0';
+	const APP_VER = 'v61.0';
 	(function loadPerf() {
 		let saved = false;
 		try {
@@ -4997,7 +4996,7 @@
 		G.mains = []; G.subOf = {};                    	// v40：主技能槽（≤5）+ 副技能挂靠表
 		G.casinoCount = 0;                              // v42：本局已生成的试炼场屋数量（上限 2）
 		G.bag = { core: 0, rainbow: 0 };                // v43：稀有材料（首领核心 / 彩虹生物）
-		G.hand = null;                                  // v43：手持材料（放背包里对机器无效）
+		G.hand = null;                                  // 稀有材料选中状态
 		if (G.player) { G.player.sentries = null; }
 		G.dom.flash = document.getElementById('flash');
 		G.dom.banner = document.getElementById('comboBanner');
@@ -5619,10 +5618,10 @@
 		if (e && e.name) G.lastBossName = e.name;
 		const T = G.trial || (G.trial = { act:1, max:TRIAL_LEN, won:false, paid:0, cleared:0 });
 		T.cleared = (T.cleared || 0) + 1;
-		// v43：首领必掉「首领核心」——命运转轮的唯一燃料
+		// 首领掉落稀有收藏材料
 		G.bag = G.bag || { core: 0, rainbow: 0 };
 		G.bag.core++;
-		showToast('稀有材料 · 首领核心 ×' + G.bag.core + '（回城去命运转轮按 F 提交）');
+		showToast('稀有材料 · 首领核心 ×' + G.bag.core + '（可在背包查看）');
 		// v40 存款利息：首领战结束按「没花掉的金币」发息，鼓励忍住不花
 		if (G.player) {
 			const it = Math.min(30, Math.floor((G.player.coins | 0) * 0.08));
@@ -5691,11 +5690,8 @@
 		// v42 建筑排序：北侧两座功能楼（锻造左 / 天赋右）→ 中庭许愿池 → 南侧试炼场 → 最南城门
 		buildings: [
 			// v50.11 再放大 30%：中轴（城门→许愿池）仍留空，五座建筑分列东西，行间留出标题浮动带
-			{ id: 'wheel',  w0: 220, x:    0, y: -296, w: 316, h: 142, ic: '🎯', name: '星轮奖池', sub: '必得奖励', color: '#ff7a90' },
 			{ id: 'forge', w0: 188,  x: -186, y: -106, w: 252, h: 146, ic: '🔨', name: '锻造台',   sub: '强化',   color: '#ffd166' },
-			{ id: 'gacha', w0: 188,  x:  186, y: -106, w: 252, h: 146, ic: '🎡', name: '命运转轮', sub: '外观 · 手持材料', color: '#9fe8ff' },
-			{ id: 'casino', w0: 188, x: -186, y:  130, w: 252, h: 146, ic: '✦', name: '符文工坊', sub: '锻造',   color: '#ffd166' },
-			{ id: 'talent', w0: 188, x:  186, y:  130, w: 252, h: 146, ic: '🧬', name: '天赋终端', sub: '星轮树', color: '#4ee1b4' }
+			{ id: 'talent', w0: 188, x:  186, y: -106, w: 252, h: 146, ic: '🧬', name: '天赋终端', sub: '星轮树', color: '#4ee1b4' }
 			// 城门不再是建筑：南墙正中留一道拱门，走出去才算出城开战
 		]
 	};
@@ -5742,9 +5738,6 @@
 	function hubInteract(b) {
 		if (!b) return;
 		// v35：建筑交互与左侧菜单走同一条分发（hubMenuOpen）——走到门前交互 = 点菜单，两条路等价
-		if (b.id === 'casino') { hubMenuOpen('casino'); return; }
-		if (b.id === 'gacha') { openGacha(); return; }
-		if (b.id === 'wheel') { openWheel(); return; }
 		if (b.id === 'talent' || b.id === 'forge' || b.id === 'portal') { hubMenuOpen(b.id === 'portal' ? 'expedition' : b.id); }
 	}
 	// 安全区内更新：移动、建筑推挡、最近建筑判定、越界即出城
@@ -5810,7 +5803,7 @@
 		}
 		if (act) {
 			act.classList.toggle('on', !!near);
-			if (near) act.textContent = near.id === 'gacha' ? '🎡 提交材料 (F)' : (near.id === 'wheel' ? '🎯 抽奖 (F)' : (near.id === 'casino' ? '✦ 锻造 (F)' : (near.id === 'talent' ? '🧬 天赋树' : '🔨 锻造台')));
+			if (near) act.textContent = (near.id === 'talent' ? '🧬 天赋树' : '🔨 锻造台');
 		}
 		document.body.classList.toggle('hub-near', !!near || !!_nearGate);   // v50.07：交互条出现时左下流派摘要让位
 		updateBossBar();
@@ -5848,7 +5841,7 @@
 	// ===================== v35 · 主城菜单化（参考《英勇之地》的侧边栏逻辑） =====================
 	// 设计：主城不再靠"满地图跑 NPC"——进城后左侧固定竖排功能栏，点一下直达对应面板；
 	//       场景里的建筑保留（走到门前按「交互」走同一条 hubMenuOpen），两条路等价、无跑图负担。
-	const HUB_MENU = { expedition: '出击', forge: '强化', talent: '天赋', bag: '背包', casino: '试炼场', mission: '委托', codex: '图鉴', lb: '排行', perf: '设置' };
+	const HUB_MENU = { expedition: '出击', forge: '强化', talent: '天赋', bag: '背包', mission: '委托', codex: '图鉴', lb: '排行', perf: '设置' };
 	function hubMenuOpen(id) {
 		if (!HUB.on && id !== 'perf') return false;
 		ensureAudio(); playSfx('click');
@@ -5860,7 +5853,6 @@
 		}
 		if (id === 'forge') { openForge(); return true; }
 		if (id === 'talent') { openTalentTree(); return true; }
-		if (id === 'casino') { openCasino(); return true; }
 		if (id === 'bag' || id === 'mission') { openHubPanel(id); return true; }
 		if (id === 'codex') { openCodex(); return true; }
 		if (id === 'lb') { openLb(); return true; }
@@ -5880,24 +5872,24 @@
 			.map(k => { const sk = SKILL_POOL.find(s => s.id === k); return { n: sk ? sk.name : k, c: G.skillCounts[k], tag: sk ? sk.tag : '' }; })
 			.sort((a, b) => b.c - a.c);
 		const skillRows = skills.length ? skills.map(s => `<div class="hp-row"><span class="ic">✦</span><b>${s.n}${s.c > 1 ? ' ×' + s.c : ''}</b><em>${s.tag || ''}</em></div>`).join('')
-			: '<div class="hp-empty">还没有技能 · 去拉星轮机抽三连</div>';
+			: '<div class="hp-empty">还没有技能 · 去星轮机凑三连获技能</div>';
 		const relicRows = (G.relics || []).length ? G.relics.map(id => { const r = RELICS.find(x => x.id === id); return `<div class="hp-row"><span class="ic">${r ? r.ic : '◆'}</span><b>${r ? r.name : id}</b><em>${r ? r.desc : ''}</em></div>`; }).join('')
 			: '<div class="hp-empty">还没有首领遗物 · 击破第一幕首领三选一</div>';
 		const bag = G.bag || { core: 0, rainbow: 0 };
 		const _holdBtn = (id, col) => '<button class="hp-hold" data-hold="' + id + '" style="margin-left:8px;padding:3px 8px;border-radius:8px;border:1px solid ' + col + '88;background:' + col + '20;color:' + col + ';font-size:10px;font-weight:800">' + (G.hand === id ? '放下' : '手持') + '</button>';
 		const holdRows =
 			'<div class="hp-row"><span class="ic">💠</span><b>首领核心 ×' + (bag.core | 0) + '</b><em>' +
-			(G.hand === 'core' ? '手持中 · 走到机器按 F 提交' : (bag.core > 0 ? '背包里无效 · 需手持' : '击破首领获得')) + '</em>' +
+			(bag.core > 0 ? '战利品 · 已收藏' : '击破首领获得') + '</em>' +
 			((bag.core | 0) > 0 ? _holdBtn('core', '#9fe8ff') : '') + '</div>' +
 			'<div class="hp-row"><span class="ic">🌈</span><b>彩虹生物 ×' + (bag.rainbow | 0) + '</b><em>' +
-			(G.hand === 'rainbow' ? '手持中 · 走到机器按 F 提交' : (bag.rainbow > 0 ? '背包里无效 · 需手持' : '精英/首领身上偶尔掉落')) + '</em>' +
+			(bag.rainbow > 0 ? '战利品 · 已收藏' : '精英/首领身上偶尔掉落') + '</em>' +
 			((bag.rainbow | 0) > 0 ? _holdBtn('rainbow', '#ff9fd0') : '') + '</div>';
 		const ct = CONTRACTS.find(c => c.id === G.contract);
 		return `<div class="hp-title">🎒 背包 · 构筑总览</div>
 			<div class="hp-sub">${(G.character && G.character.name) || '星刃游侠'} · Lv.${p.level || 1} · 生命 ${Math.round(p.hp || 0)}/${Math.round(p.maxHp || 0)} · 金币 ${p.coins | 0}</div>
 			<div class="hp-sec">核心槽 ${slots.filter(Boolean).length}/${CORE_CFG.SLOTS}</div>${coreRows}
 			<div class="hp-sec">技能 ${skills.reduce((n, s) => n + s.c, 0)}/20</div>${skillRows}
-			<div class="hp-sec">稀有材料 · 星轮燃料（手持才生效）</div>${holdRows}
+			<div class="hp-sec">稀有材料 · 战利品收藏</div>${holdRows}
 			<div class="hp-sec">契约</div>${ct ? `<div class="hp-row"><span class="ic">${ct.ic}</span><b>${ct.name}</b><em>${ct.desc}</em></div>` : '<div class="hp-empty">未签契约</div>'}
 			<div class="hp-sec">首领遗物 ${(G.relics || []).length}</div>${relicRows}
 			<div class="hp-sec">星轮机 · 本体永久加成</div>
@@ -6001,7 +5993,7 @@
 
 
 	// ===================== v43 · 双轨试炼机 =====================
-	// 机器一「命运转轮」：只能用手持的稀有材料换抽（背包里无效），纯外观，不返次数。
+	// 收藏图鉴（旧版功能，现已从主城移除）
 	// 机器二「星轮转盘」：固定投入，弹珠落格按品质必得奖励（普通×1 / 精良×2 / 传说×6），概率公示、无归零。
 	const SKIN_CFG = {
 		version: APP_VER, pity: 0,
@@ -6047,11 +6039,11 @@
 		mask.innerHTML = [
 			'<div style="width:min(430px,95vw);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#152240,#0b1020 70%);border:1px solid rgba(140,220,255,.45);border-radius:18px;padding:14px;color:#eaf6ff;box-shadow:0 0 44px rgba(120,220,255,.22)">',
 			'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">',
-			'<div><div style="font-size:15px;font-weight:900;letter-spacing:1px;color:#9fe8ff">🎡 命运转轮</div>',
+			'<div><div style="font-size:15px;font-weight:900;letter-spacing:1px;color:#9fe8ff">✦ 收藏图鉴</div>',
 			'<div style="font-size:10.5px;opacity:.62;margin-top:2px">1 个手持材料 = 1 次解析 · 材料提交即销毁 · 纯外观</div></div>',
 			'<div id="gcShard" style="font-size:11.5px;font-weight:800;color:#c9a4ff;white-space:nowrap">碎片 0</div></div>',
 			'<div id="gcHand" style="margin:10px 0 8px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(140,220,255,.25);font-size:11.5px"></div>',
-			'<button id="gcFuse" style="width:100%;height:42px;border:0;border-radius:12px;font-weight:900;font-size:14px;color:#06121f;background:linear-gradient(180deg,#a9f0ff,#4fc9ff)">提交材料 · 解析</button>',
+			'<button id="gcFuse" style="width:100%;height:42px;border:0;border-radius:12px;font-weight:900;font-size:14px;color:#06121f;background:linear-gradient(180deg,#a9f0ff,#4fc9ff)">查看收藏</button>',
 			'<div id="gcOut" style="min-height:58px;margin:10px 0 4px;font-size:12px;text-align:center;line-height:1.5"></div>',
 			'<div style="font-size:11px;font-weight:800;color:#9fe8ff;margin:8px 0 4px">皮肤墙 · <span id="gcCount">0</span>/' + SKIN_CFG.skin.length + '</div>',
 			'<div id="gcWall" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div>',
@@ -6066,8 +6058,8 @@
 			const bag = G.bag || { core: 0, rainbow: 0 };
 			$('gcShard').textContent = '碎片 ' + (SAVE.shards | 0);
 			$('gcHand').innerHTML = G.hand
-				? ('手持：<b style="color:#9fe8ff">' + IC[G.hand] + ' ' + NAME[G.hand] + '</b> &nbsp;<span style="opacity:.6">靠近机器按 F = 提交</span>')
-				: ('手持：<b style="color:#ff9fb8">空</b> · 背包里有 ' + IC.core + ' ' + bag.core + ' / ' + IC.rainbow + ' ' + bag.rainbow + '<br><span style="opacity:.6">先把材料「手持」起来，放背包里机器不认</span>');
+				? ('选中：<b style="color:#9fe8ff">' + IC[G.hand] + ' ' + NAME[G.hand] + '</b>')
+				: ('未选中 · 收藏 ' + IC.core + ' ' + bag.core + ' / ' + IC.rainbow + ' ' + bag.rainbow + '<br><span style="opacity:.6">稀有战利品收藏</span>');
 			const own = skinOwned();
 			$('gcCount').textContent = Object.keys(own).length;
 			$('gcWall').innerHTML = SKIN_CFG.skin.map(k => {
@@ -7114,7 +7106,7 @@
 				'<div id="wdBox" style="width:min(420px,96vw);background:#171232;border:3px solid #423a6b;border-radius:26px;padding:14px 14px 12px;color:#fff;box-shadow:0 9px 0 #0a0718,0 0 44px rgba(124,92,255,.18)">',
 				'<div style="text-align:center">',
 				'<div style="display:inline-block;padding:6px 30px 5px;border:3px solid #a992ff;border-radius:999px;background:#7c5cff;box-shadow:0 4px 0 #4b34a8">',
-				'<div style="font-size:20px;font-weight:900;letter-spacing:5px;color:#fff">星轮奖池</div>',
+				'<div style="font-size:20px;font-weight:900;letter-spacing:5px;color:#fff">星轮工坊</div>',
 				'<div style="font-size:8.5px;letter-spacing:3px;color:#ded4ff;margin-top:1px">DESTINY</div></div>',
 				'<div style="font-size:11px;margin-top:7px;color:#b9aede">普通×1 · 精良×2 · 传说×6 · 必得</div></div>',
 				'<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 2px 0;gap:8px">',
@@ -7544,7 +7536,7 @@
 				if (G.hand) { stake = { kind: 'item', n: G.hand, value: WHEEL_CFG.itemValue }; G.bag[G.hand] = Math.max(0, (G.bag[G.hand] | 0) - 1); G.hand = null; }
 				else {
 					const v = stakeValue();
-					if (v < 100) { $('wdMsg').textContent = '至少 100 币才能抽奖'; $('wdMsg').style.color = '#ff9fb8'; return; }
+					if (v < 100) { $('wdMsg').textContent = '至少 100 币才能启动'; $('wdMsg').style.color = '#ff9fb8'; return; }
 					if ((p.coins | 0) < v) { $('wdMsg').textContent = '金币不够'; $('wdMsg').style.color = '#ff9fb8'; return; }
 					p.coins -= v; saveRunCoins();
 					stake = { kind: 'coins', n: v };
@@ -7745,7 +7737,7 @@
 		}
 		ctx.restore();
 	}
-		// v50.09：主城建筑按功能画成对应造型（转盘 / 锻造台 / 命运转轮 / 星轮机 / 天赋终端），整体放大
+		// 主城建筑按功能画成对应造型（锻造台 / 天赋终端），整体放大
 		function drawHubBuilding(b) {
 			const bx = b.x, by = b.y + Math.sin(HUB.t * 1.7 + b.x) * 2;
 			const W = b.w, H = b.h;
@@ -7760,10 +7752,7 @@
 			ctx.scale(k, k);
 			const AW = ds, AH = H / k;
 			switch (b.id) {
-				case 'wheel': drawWheelBuilding(AW, AH); break;
 				case 'forge': drawForgeBuilding(AW, AH); break;
-				case 'gacha': drawGachaBuilding(AW, AH); break;
-				case 'casino': drawCasinoBuilding(AW, AH); break;
 				case 'talent': drawTalentBuilding(AW, AH); break;
 			}
 			ctx.restore();
@@ -7843,7 +7832,7 @@
 			ctx.fillStyle = '#7c7290'; ctx.fillRect(-W * 0.16, -22, 40, 3);
 			ctx.fillStyle = '#2a2344'; ctx.fillRect(-W * 0.10, -6, 26, 6);
 		}
-		// 命运转轮：慢速转动的摩天轮 + 吊舱
+		// 旧版建筑绘制（已移除）
 		function drawGachaBuilding(W, H) {
 			const R = Math.min(W * 0.34, H * 0.42), cy = 2, th = HUB.t * 0.18;
 			ctx.strokeStyle = '#2a2344'; ctx.lineWidth = 8;
@@ -8205,6 +8194,7 @@
 	// ===== v50.27：更新日志（缩句 + 日期，快节奏一眼扫完）=====
 	function initUpdateLog(){
 		const LOGS = [
+			{ v:'v61.0', d:'12-22', lines:['精简玩法·聚焦纯战斗主线','打怪爆装变强·一气呵成','界面焕新·合规上线版'] },
 			{ v:'v60.0', d:'12-22', lines:['合规升级·玩法全面规范化','转盘/工坊改为必得奖励·概率公示','统一猎手/首领主题·界面焕新'] },
 			{ v:'v50.28', d:'12-22', lines:['AI 暗黑低语·爆神装/斩首领/翻盘时飘一句','短句可无视·几秒消失·断网自动降级'] },
 			{ v:'v50.27', d:'12-21', lines:['引导改「卡壳才提示」·≤3字·几秒消失','武器按形态变形·子弹5形态各画各的','命中加形态打击特效·爆裂反馈','结算砍术语墙·只留看得懂的','新增更新日志·每次改动有据可查'] },
@@ -8452,7 +8442,7 @@
 		if (n > 0 && Math.random() < 0.28) {           // v43：精英/首领身上偶尔有「彩虹生物」
 			G.bag = G.bag || { core: 0, rainbow: 0 };
 			G.bag.rainbow++;
-			showToast('稀有材料 · 彩虹生物 ×' + G.bag.rainbow + '（背包里手持后才能用机器）');
+			showToast('稀有材料 · 彩虹生物 ×' + G.bag.rainbow + '（可在背包查看）');
 		}
 		if (G.bounty >= 3) spawnFloat(G.player.x, G.player.y - 84, '赏金令 ' + G.bounty + '/3 · 可兑换', '#ffd166', 16);
 	}
@@ -8588,8 +8578,8 @@
 			G.effects.push({ type:'ring', x:p.x, y:p.y, radius:14, maxRadius:300, life:0.6, maxLife:0.6, color:'#ffd24a' });
 			spawnFloat(p.x, p.y - 52, '星轮狂热！', '#ffd24a', 20);
 		}
-		showToast('星轮狂热 10 秒 · 射速↑ 金币↑ 拉杆免费');
-		bubbleTip('星轮狂热', '拉杆免费 · 连拉三手', '#ffd24a');
+		showToast('星轮狂热 10 秒 · 射速↑ 金币↑ 耗能全免');
+		bubbleTip('星轮狂热', '耗能全免 · 连发三手', '#ffd24a');
 	}
 	function frenzyTick(dtR){
 		const line = document.getElementById('frenzyLine');
@@ -8625,7 +8615,7 @@
 				spawnFloat(p.x, p.y - 40, nowOrb >= 3 ? '充能 3/3！' : '充能 +1', '#ffe45c', 15);
 				G.effects.push({ type:'ring', x:p.x, y:p.y, radius:10, maxRadius:70, life:.35, maxLife:.35, color:'#ffe45c' });
 			}
-			if (nowOrb === 1) showToast('充能 1/3 · 随时可以拉杆');
+			if (nowOrb === 1) showToast('充能 1/3 · 随时可以发动');
 		}
 	}
 	function showBuffFx(ic, title, desc, color) {
@@ -9515,7 +9505,7 @@
 		// 召唤流：环绕黑洞 / 回旋镖 / 射速类核心 + 环绕召唤类技能
 		const summon = core('f_blackhole') * 2.4 + core('f_boomerang') * 1.2 + core('m_rate') * 1.2
 			+ skN('orb_blade') + skN('orb_flame') + skN('orb_thunder') + (hk('twin_orbit') ? 2 : 0) + (hk('healing_aura') ? 1 : 0);
-		// 弹幕流：散射 / 电弧 / 弹道 / 穿透 / 追踪核心 + 星轮机『命运7(弹道)』『雷霆(射速)』强化
+		// 弹幕流：散射 / 电弧 / 弹道 / 穿透 / 追踪核心 + 星轮机『星辉(弹道)』『雷霆(射速)』强化
 		const bullet = core('f_shotgun') * 2.4 + core('f_arc') * 1.8 + core('m_proj2') * 2.4 + core('m_proj5') * 2.6
 			+ core('m_pierce') * 1.4 + core('m_homing') * 1.2 + core('f_boomerang') * 0.8
 			+ (ss.shot || 0) * 1.2 + (ss.rate || 0) * 5
@@ -12188,7 +12178,6 @@
 		gate:   { ic: '🌀', name: '星门屋', sign: '跃迁',     kind: 'safe',  color: '#c86bff', tip: '进屋相位跃迁 · 瞬移 1600 并清空弹幕' },
 		camp:   { ic: '🔥', name: '篝火屋', sign: '休整',     kind: 'safe',  color: '#ffb15c', tip: '进屋烤火休整 · 回复 30% 生命' },
 		supply: { ic: '🛒', name: '杂货屋', sign: '商店',     kind: 'shop',  color: '#7df2ff', tip: '进屋选购 · 急救包 / 重掷 / 热机 / 星能电池' },
-		casino: { ic: '✦', name: '符文工坊', sign: '锻造',   kind: 'casino', color: '#ffd166', tip: '固定 200 金 · 必得装备 · 永久继承' },
 		chest:  { ic: '🎁', name: '宝匣屋', sign: '宝箱·随机', kind: 'loot',  color: '#ffd166', tip: '随机屋：稀有道具 或 怪物伏击（进屋才知道）' },
 		ambush: { ic: '💀', name: '伏击屋', sign: '陷阱·高危', kind: 'risk',  color: '#ff7a90', tip: '高危陷阱屋：进屋必出伏击，清场有重赏' },
 		altar:  { ic: '⛩', name: '祭坛屋', sign: '祈愿',     kind: 'altar', color: '#c58cff', tip: '进屋祈愿 · 三选一强化' },
@@ -12331,7 +12320,6 @@
 			if (k === 'manor') { this.reset(); poi.used = true; G.bgDirty = true; spawnParticles(poi.x, poi.y, '#ff7a90', 14); playSfx('explode'); addShake(8); spawnBoss(poi.x, poi.y, '试炼守护者'); return; }
 			if (k === 'shop') { this.cur = { kind: 'shop', goods: this.rollShopGoods(poi), bought: {} }; this.showInterior(); return; }
 			// 工坊木屋进屋直接锻造（走主城同一套符文工坊，金币是同一份）
-			if (k === 'casino') { this.reset(); poi.used = true; G.bgDirty = true; spawnParticles(poi.x, poi.y, '#ffd166', 12); playSfx('win'); openCasino(); return; }
 			// 随机屋：伏击屋 100% 伏击；宝匣屋 42% 伏击 / 58% 稀有道具
 			if (k === 'risk' || Math.random() < 0.42) this.cur = { kind: 'ambush' };
 			else this.cur = { kind: 'loot', reward: this.rollRareReward(poi) };
@@ -15110,7 +15098,7 @@
 		chain: { n: () => G.chain || 0, mul: chainMul, reset: chainReset, best: () => G.chainBest || 0 },
 		boss2: { mgr: BossManager, cd: BOSS_CD, pools: BOSS_POOLS, at: (x, y) => BossManager.poolAt(x, y), info: () => BossManager.info() },
 		mirror: { stats: mirrorStats, dps: playerDpsEstimate, ai: outsiderAI, spawn: doSpawnOutsider, sense: dodgeSense },
-		ver: () => APP_VER, coreApi: null, hub: { enter: enterHub, exit: exitHub, inter: () => hubInteract(HUB.near), HUB, talent: openTalentTree, forge: openForge, TALENTS, buyTalent, SAVE: () => SAVE, menu: hubMenuOpen, panel: openHubPanel, panelClose: closeHubPanel, panelHTML: (k) => k === 'mission' ? hubPanelMissionHTML() : hubPanelBagHTML(), HUB_MENU }, phaseInfo, coins: { addCoins, dropCoins, resetCoinHud }, gacha: { open: openGacha, cfg: SKIN_CFG, roll: rollSkin, equip: equipSkin, owned: () => SAVE.skins || {} }, wheel: { open: openWheel, cfg: WHEEL_CFG, state: WHEEL, fx: WHEEL_FX }, fbk: { shake: addShake, hitStop: addHitStop, zoom: addZoom, burst: spawnBurst, bass: bassDrop, heat: musicHeat, sfx: playSfx }, audio: { mul: AUDIO_VOL_MUL, master: () => masterGain ? masterGain.gain.value : null, sfxBus: () => sfxBus ? sfxBus.gain.value : null, musicBus: () => musicBus ? musicBus.gain.value : null, ctx: () => !!audioCtx }, spawnEnemyAt, spawnFloat, spawnHostile: hostileBullet, dotDamage, addPoisonCloud,
+		ver: () => APP_VER, coreApi: null, hub: { enter: enterHub, exit: exitHub, inter: () => hubInteract(HUB.near), HUB, talent: openTalentTree, forge: openForge, TALENTS, buyTalent, SAVE: () => SAVE, menu: hubMenuOpen, panel: openHubPanel, panelClose: closeHubPanel, panelHTML: (k) => k === 'mission' ? hubPanelMissionHTML() : hubPanelBagHTML(), HUB_MENU }, phaseInfo, coins: { addCoins, dropCoins, resetCoinHud }, fbk: { shake: addShake, hitStop: addHitStop, zoom: addZoom, burst: spawnBurst, bass: bassDrop, heat: musicHeat, sfx: playSfx }, audio: { mul: AUDIO_VOL_MUL, master: () => masterGain ? masterGain.gain.value : null, sfxBus: () => sfxBus ? sfxBus.gain.value : null, musicBus: () => musicBus ? musicBus.gain.value : null, ctx: () => !!audioCtx }, spawnEnemyAt, spawnFloat, spawnHostile: hostileBullet, dotDamage, addPoisonCloud,
 		boss: { phase: bossPhaseIndex, transition: startBossTransition, vuln: (sec) => { const b = G.enemies.find(x => x.isBoss); if (b) b.vuln = sec; }, state: () => { const b = G.enemies.find(x => x.isBoss); return b ? { hp: Math.round(b.hp), max: b.maxHp, phase: b.phase, trans: +b.trans.toFixed(2), vuln: +b.vuln.toFixed(2), shield: Math.round(b.shield) } : null; }, kill: (e) => killEnemy(e || G.enemies.find(x => x.isBoss)), freeze: () => !!G.bossDeath },
 		elite: { breakShield: breakEliteShield, detonate: detonateElite, step: mechStep },
 		monFloor: { cfg: MON_FLOOR, ttk: MON_TTK, shotDmg: playerShotDmg, of: enemyHpFloor, at: hpFloorFor, sync: syncEnemyFloor, dps: () => playerDpsEstimate() },
